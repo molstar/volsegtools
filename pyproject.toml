@@ -180,6 +180,9 @@ testpaths = ["tests"]
 pythonpath = ["."]
 bdd_features_base_dir = "features/"
 addopts = ["--import-mode=importlib"]
+filterwarnings = [
+    "ignore::pydantic.warnings.PydanticDeprecatedSince20:molviewspec",
+]
 
 [tool.coverage.run]
 branch = true
