@@ -33,6 +33,14 @@ class DataSetMetadata(pydantic.BaseModel):
     Unit of the dataset.
     """
 
+    @pydantic.field_validator("axis_order")
+    @classmethod
+    def _check_axis_order(cls, value: AxisValues) -> AxisValues:
+        """Check that the axis order is correctly assigned."""
+        if sorted(value.to_tuple()) != [0, 1, 2]:
+            raise ValueError(f"Axis order must be permutation of (0, 1, 2), got {value}")
+        return value
+
 
 class ResolutionMetadata(pydantic.BaseModel):
     """Metadata related to a single resolution."""
