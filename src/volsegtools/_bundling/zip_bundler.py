@@ -20,7 +20,7 @@ class ZipBundler(Bundler):
         parsed_paths = [info_from_file_path(x) for x in data_paths]
 
         archive_path = output_path / "vst_output.zip"
-        with zipfile.ZipFile(archive_path, "w") as zip:
+        with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED) as zip:
             for file_info in parsed_paths:
                 vst_logger.info(f"... Adding {file_info.file_path.name}")
                 zip.write(file_info.file_path, file_info.file_path.name)

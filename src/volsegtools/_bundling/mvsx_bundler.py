@@ -85,7 +85,9 @@ class MVSXBundler(Bundler):
             state = mvs.MVSJ(data=builder.get_state()).dumps()
 
             archive_path = output_path / Path(f"{data_set_id}_r{resolution}.mvsx")
-            with zipfile.ZipFile(archive_path, "w") as archive:
+            with zipfile.ZipFile(
+                archive_path, "w", compression=zipfile.ZIP_DEFLATED
+            ) as archive:
                 archive.writestr("index.mvsj", state)
                 archive.mkdir("assets")
                 for file in files:

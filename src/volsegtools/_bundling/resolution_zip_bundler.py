@@ -31,7 +31,9 @@ class ResolutionZipBundler(Bundler):
             data_set_id = data_per_resolution[resolution][0].data_set
 
             archive_path = output_path / Path(f"{data_set_id}_r{resolution}.zip")
-            with zipfile.ZipFile(archive_path, "w") as archive:
+            with zipfile.ZipFile(
+                archive_path, "w", compression=zipfile.ZIP_DEFLATED
+            ) as archive:
                 for info in data_per_resolution[resolution]:
                     vst_logger.info(f"... Adding {info.file_path.name}")
                     archive.write(info.file_path, info.file_path.name)
