@@ -131,9 +131,18 @@ class _VolumeData3DInfoDesc(CategoryDesc):
         data_set = channel.data_set
         resolution = channel.resolution
 
-        origin_values = data_set.metadata.origin.to_tuple()
         lattice_shape = resolution.metadata.lattice_shape.to_tuple()
         axis_order = data_set.metadata.axis_order.to_tuple(dtype=int)
+
+        origin = data_set.metadata.origin
+        cell_size = resolution.metadata.cell_size
+
+        origin_values = [
+            origin.x / cell_size.x,
+            origin.y / cell_size.y,
+            origin.z / cell_size.z,
+        ]
+
         origin = AxisValues(*[origin_values[i] for i in axis_order])
         shape = AxisValues(*[lattice_shape[i] for i in axis_order])
 
@@ -164,19 +173,19 @@ class _VolumeData3DInfoDesc(CategoryDesc):
                 name="origin[0]",
                 value=lambda d, i: origin.x,
                 encoder=volume_server_encoder,
-                dtype="i4",
+                dtype="f8",
             ),
             Field.numbers(
                 name="origin[1]",
                 value=lambda d, i: origin.y,
                 encoder=volume_server_encoder,
-                dtype="i4",
+                dtype="f8",
             ),
             Field.numbers(
                 name="origin[2]",
                 value=lambda d, i: origin.z,
                 encoder=volume_server_encoder,
-                dtype="i4",
+                dtype="f8",
             ),
             Field.numbers(
                 name="dimensions[0]",

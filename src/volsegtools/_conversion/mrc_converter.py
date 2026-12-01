@@ -88,6 +88,12 @@ class MRCConverter(Converter):
         file, mrc_header, array, kind
     ) -> tuple[DataSetMetadata, ResolutionMetadata]:
 
+        voxel_size = AxisValues(
+            float(mrc_header.cella.x) / int(mrc_header.mx),
+            float(mrc_header.cella.y) / int(mrc_header.my),
+            float(mrc_header.cella.z) / int(mrc_header.mz),
+        )
+
         original_order = AxisValues(
             int(mrc_header.maps) - 1,
             int(mrc_header.mapr) - 1,
@@ -97,9 +103,9 @@ class MRCConverter(Converter):
         lattice_shape = AxisValues(*array.shape)
 
         cell_size = AxisValues(
-            float(mrc_header.cella.x) * int(mrc_header.nx) / int(mrc_header.mx),
-            float(mrc_header.cella.y) * int(mrc_header.ny) / int(mrc_header.my),
-            float(mrc_header.cella.z) * int(mrc_header.nz) / int(mrc_header.mz),
+            voxel_size.x * lattice_shape.x,
+            voxel_size.y * lattice_shape.y,
+            voxel_size.z * lattice_shape.z,
         )
 
         origin = AxisValues(
@@ -107,6 +113,19 @@ class MRCConverter(Converter):
             float(mrc_header.origin.y),
             float(mrc_header.origin.z),
         )
+
+        if origin == AxisValues(0, 0, 0):
+            start_of_axis = {
+                int(mrc_header.mapc) - 1: int(mrc_header.nxstart),
+                int(mrc_header.mapr) - 1: int(mrc_header.nystart),
+                int(mrc_header.maps) - 1: int(mrc_header.nzstart),
+            }
+
+            origin = AxisValues(
+                start_of_axis[0] * voxel_size.x,
+                start_of_axis[1] * voxel_size.y,
+                start_of_axis[2] * voxel_size.z,
+            )
 
         # We have to completely remove the suffixes to get the id.
         filename = Path(str(file).strip("".join(file.suffixes))).stem

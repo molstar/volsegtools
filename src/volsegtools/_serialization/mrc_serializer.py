@@ -30,7 +30,7 @@ class MRCSerializer(Serializer):
             vst_logger.info(f"... serialized into {output_file_path}")
 
             data = channel.handle.get_lattice(DaskBackend)
-            data = data.transpose(data_set.metadata.axis_order.to_tuple(dtype=int))
+            data = data.transpose((2, 1, 0))
 
             with mrcfile.new_mmap(
                 output_file_path,
@@ -42,17 +42,21 @@ class MRCSerializer(Serializer):
 
                 mrc.set_volume()
 
-                mrc.header.maps = data_set.metadata.axis_order.x + 1
-                mrc.header.mapr = data_set.metadata.axis_order.y + 1
-                mrc.header.mapc = data_set.metadata.axis_order.z + 1
+                mrc.header.mapc = 1
+                mrc.header.mapr = 2
+                mrc.header.maps = 3
 
                 mrc.header.cella.x = channel.resolution.metadata.cell_size.x
                 mrc.header.cella.y = channel.resolution.metadata.cell_size.y
                 mrc.header.cella.z = channel.resolution.metadata.cell_size.z
 
-                mrc.header.nxstart = data_set.metadata.origin.x
-                mrc.header.nystart = data_set.metadata.origin.y
-                mrc.header.nzstart = data_set.metadata.origin.z
+                mrc.header.nxstart = 0
+                mrc.header.nystart = 0
+                mrc.header.nzstart = 0
+
+                mrc.header.origin.x = data_set.metadata.origin.x
+                mrc.header.origin.y = data_set.metadata.origin.y
+                mrc.header.origin.z = data_set.metadata.origin.z
 
                 mrc.update_header_stats()
 
