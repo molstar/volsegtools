@@ -138,9 +138,9 @@ class _VolumeData3DInfoDesc(CategoryDesc):
         cell_size = resolution.metadata.cell_size
 
         origin_values = [
-            origin.x / cell_size.x,
-            origin.y / cell_size.y,
-            origin.z / cell_size.z,
+            origin.x / cell_size.x if cell_size.x else 0.0,
+            origin.y / cell_size.y if cell_size.y else 0.0,
+            origin.z / cell_size.z if cell_size.z else 0.0,
         ]
 
         origin = AxisValues(*[origin_values[i] for i in axis_order])
