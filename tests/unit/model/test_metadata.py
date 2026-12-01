@@ -28,7 +28,7 @@ def test_mesh_metadata_default_values():
 def test_dataset_metadata_default_values():
     info = vst.DataSetMetadata()
     assert info.filename == "Unknown File"
-    assert info.axis_order == vst.AxisValues(0, 0, 0)
+    assert info.axis_order == vst.AxisValues(2, 1, 0)
     assert info.origin == vst.AxisValues(0, 0, 0)
     assert info.id == "Unknown"
     assert info.filename == "Unknown File"

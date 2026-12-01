@@ -12,7 +12,7 @@ class DataSetMetadata(pydantic.BaseModel):
     """
     File name of the input data.
     """
-    axis_order: AxisValues = Field(default_factory=AxisValues)
+    axis_order: AxisValues = Field(default_factory=lambda: AxisValues(2, 1, 0))
     """
     Axis order of the data held by the dataset.
     """
