@@ -313,6 +313,7 @@ class ProcessingPipeline(volsegtools.abc.ProcessingPipeline):
     ) -> list[DataSet]:
         datasets = []
         for step in self._post_conversion_steps:
+            vst_logger.info(f"... using the '{type(step).__name__}' post-conversion step")
             datasets += await step(
                 volumes, segmentations, metadata, annotations, self.context
             )
@@ -409,6 +410,7 @@ class ProcessingPipeline(volsegtools.abc.ProcessingPipeline):
         # incrementally in the loop.
         processed_data = datasets
         for step in self._post_processing_steps:
+            vst_logger.info(f"... using the '{type(step).__name__}' post-processing step")
             processed_data = await step.execute(processed_data, self.context)
         return processed_data
 
