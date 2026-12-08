@@ -307,7 +307,7 @@ class ProcessingPipelineBuilder:
             Reference to this builder.
         """
         if not store_path.is_dir:
-            raise RuntimeError("Output directory has to be a directory!")
+            raise RuntimeError("Store location has to be a directory!")
 
         if store_path.exists():
             vst_logger.warning(f"Working store '{store_path.resolve()}' already exists!")
