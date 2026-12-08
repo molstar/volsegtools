@@ -7,15 +7,18 @@ import logging
 
 from volsegtools._conversion.converter_map import ConverterMap
 from volsegtools._core import AxisValues, Bytes, DataKind, Timer, WorkingStore
-from volsegtools._downsampling import Null, calculate_threshold_for_resolution
-from volsegtools._downsampling.common import calculate_steps
+from volsegtools._downsampling import (
+    Null,
+    calculate_steps,
+    calculate_threshold_for_resolution,
+)
 from volsegtools._model import (
+    PipelineContext,
     PipelineStageKind,
     PipelineState,
     PipelineStateManager,
 )
-from volsegtools._model.pipeline_state import PipelineContext
-from volsegtools._processing.dask_backend import DaskBackend
+from volsegtools._processing import DaskBackend
 from volsegtools._storage import DataSet, SerializedFileInfo
 from volsegtools.abc import (
     Bundler,
