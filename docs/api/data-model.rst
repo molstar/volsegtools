@@ -23,9 +23,11 @@ Types that hold data and metadata as they move through the pipeline.
    PipelineContext
    PipelineStageKind
    DataKind
+   Compression
    create_file_name
    info_from_file_path
    FileNameInfo
+   id_from_filepath
 
 Backends
 --------
