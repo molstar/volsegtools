@@ -50,6 +50,16 @@ class DataKind(enum.IntEnum):
         """
         return self.value >= DataKind.SEGMENTATION_VOLUME
 
+    def is_mesh(self) -> bool:
+        """Check whether the current kind is a mesh.
+
+        Returns
+        -------
+        bool
+            Whether current instance is a mesh.
+        """
+        return self.value == DataKind.SEGMENTATION_MESH
+
 
 SerializableDataKind = Annotated[
     DataKind,
