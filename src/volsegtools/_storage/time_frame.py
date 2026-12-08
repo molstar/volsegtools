@@ -20,14 +20,17 @@ class TimeFrame:
 
     @property
     def resolution(self) -> Resolution:
+        """Resolution associated with this time frame."""
         return self.parent
 
     @property
     def data_set(self) -> DataSet:
+        """Dataset associated with this time frame."""
         return self.parent.data_set
 
     @property
     def zarr_path(self):
+        """Zarr path to this time frame."""
         return self.resolution.zarr_path / f"time_frame_{self.metadata.id}"
 
     def add_channel(self, id: int | None = None) -> Channel:
