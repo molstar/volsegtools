@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import override
 
 import logging
 
@@ -20,13 +21,16 @@ logging.getLogger("pyometiff").disabled = True
 
 class TIFFConverter(Converter):
     @property
-    def supported_suffixes(self):
+    @override
+    def supported_suffixes(self) -> list[str]:
         return ["ome.tiff", "tiff", "tif", "ome.tif"]
 
     @property
+    @override
     def supports_compression(self) -> bool:
         return False
 
+    @override
     async def convert_volume(
         self,
         input_path: Path,
@@ -93,15 +97,10 @@ class TIFFConverter(Converter):
 
         return [data_set]
 
+    @override
     async def convert_segmentation(
         self,
         input_path: Path,
         context: PipelineContext,
     ) -> list[DataSet]:
-        raise NotImplementedError()
-
-    async def collect_annotations(self, input_path, context) -> None:
-        raise NotImplementedError()
-
-    async def collect_metadata(self, input_path, context) -> None:
         raise NotImplementedError()

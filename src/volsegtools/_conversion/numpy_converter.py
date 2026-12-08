@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import override
 
 import logging
 
@@ -14,17 +15,23 @@ vst_logger = logging.getLogger("volsegtools")
 
 
 class NumpyConverter(Converter):
+    """Converter for raw numpy arrays."""
+
     @property
-    def supported_suffixes(self):
+    @override
+    def supported_suffixes(self) -> list[str]:
         return ["txt", "csv", "npy", "npz"]
 
     @property
+    @override
     def supports_compression(self) -> bool:
         return False
 
+    @override
     def is_suffix_supported(self, suffix: str):
         return suffix in self.supported_suffixes
 
+    @override
     async def convert_volume(
         self,
         input_path: Path,
@@ -63,6 +70,7 @@ class NumpyConverter(Converter):
 
         return [data_set] if data_set is not None else []
 
+    @override
     async def convert_segmentation(
         self,
         input_path: Path,
@@ -72,9 +80,3 @@ class NumpyConverter(Converter):
         for ds in data_sets:
             ds.metadata.kind = DataKind.SEGMENTATION_VOLUME
         return data_sets
-
-    async def collect_annotations(self, input_path, context) -> None:
-        raise NotImplementedError
-
-    async def collect_metadata(self, input_path, context) -> None:
-        raise NotImplementedError

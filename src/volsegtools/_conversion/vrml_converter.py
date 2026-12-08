@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import ClassVar
+from typing import ClassVar, override
 
 import json
 import tempfile
@@ -61,16 +61,20 @@ class VRMLConverter(Converter):
     }
 
     @property
-    def supported_suffixes(self):
+    @override
+    def supported_suffixes(self) -> list[str]:
         return ["wrl", "vrml"]
 
     @property
+    @override
     def supports_compression(self) -> bool:
         return False
 
+    @override
     async def convert_volume(self, input_path: Path, context) -> list[DataSet]:
         raise RuntimeError("This converter does not support volumes!")
 
+    @override
     async def convert_segmentation(
         self,
         input_path: Path,
@@ -102,9 +106,3 @@ class VRMLConverter(Converter):
 
             mesh_converter = MeshConverter()
             return await mesh_converter.convert_segmentation(Path(tmp_out.name), context)
-
-    async def collect_annotations(self, input_path, context) -> None:
-        raise NotImplementedError
-
-    async def collect_metadata(self, input_path, context) -> None:
-        raise NotImplementedError

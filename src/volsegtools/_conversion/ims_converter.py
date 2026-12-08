@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import override
 
 import collections
 import logging
@@ -99,11 +100,15 @@ def _find_image_info(info: dict):
 
 
 class ImarisConverter(Converter):
+    """Converter for the Imaris bitplane format."""
+
     @property
-    def supported_suffixes(self):
+    @override
+    def supported_suffixes(self) -> list[str]:
         return ["ims"]
 
     @property
+    @override
     def supports_compression(self) -> bool:
         return False
 
@@ -126,6 +131,7 @@ class ImarisConverter(Converter):
             (info["ExtMax2"] - info["ExtMin2"]),
         )
 
+    @override
     async def convert_volume(
         self,
         input_path: Path,
@@ -212,15 +218,10 @@ class ImarisConverter(Converter):
 
         return [data_set]
 
+    @override
     async def convert_segmentation(
         self,
         input_path: Path,
         context: PipelineContext,
     ) -> list[DataSet]:
         return await self.convert_volume(input_path, context)
-
-    async def collect_annotations(self, input_path, context) -> None:
-        raise NotImplementedError
-
-    async def collect_metadata(self, input_path, context) -> None:
-        raise NotImplementedError

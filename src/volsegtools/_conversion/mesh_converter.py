@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import override
 
 import logging
 
@@ -14,20 +15,26 @@ vst_logger = logging.getLogger("volsegtools")
 
 
 class MeshConverter(Converter):
+    """Converter for formats based on triangle meshes."""
+
     @property
-    def supported_suffixes(self):
+    @override
+    def supported_suffixes(self) -> list[str]:
         return ["obj", "ply", "stl"]
 
     @property
+    @override
     def supports_compression(self) -> bool:
         return False
 
+    @override
     async def convert_volume(
         self, input_path: Path, context: PipelineContext
     ) -> list[DataSet]:
         # TODO: we could include some algorithm for conversion of mesh to volume
         raise RuntimeError("Cannot convert mesh to volume")
 
+    @override
     async def convert_segmentation(
         self,
         input_path: Path,
@@ -58,9 +65,3 @@ class MeshConverter(Converter):
         mesh.set_data(mesh_data, MeshBackend)
 
         return [data_set]
-
-    async def collect_annotations(self, input_path) -> None:
-        pass
-
-    async def collect_metadata(self, input_path) -> None:
-        raise NotImplementedError

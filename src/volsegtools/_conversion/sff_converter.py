@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import override
 
 import logging
 
@@ -14,14 +15,19 @@ vst_logger = logging.getLogger("volsegtools")
 
 
 class SFFConverter(Converter):
+    """Converter for the SFF format."""
+
     @property
+    @override
     def supported_suffixes(self):
         return ["sff", "hff"]
 
     @property
+    @override
     def supports_compression(self) -> bool:
         return False
 
+    @override
     async def convert_volume(
         self,
         input_path: Path,
@@ -29,6 +35,7 @@ class SFFConverter(Converter):
     ) -> list[DataSet]:
         raise RuntimeError("SFF does not support normal volumes")
 
+    @override
     async def convert_segmentation(
         self,
         input_path: Path,
@@ -78,9 +85,3 @@ class SFFConverter(Converter):
                 mesh.set_data(mesh_data, MeshBackend)
 
         return [data_set]
-
-    async def collect_annotations(self, input_path, context) -> None:
-        raise NotImplementedError
-
-    async def collect_metadata(self, input_path, context) -> None:
-        raise NotImplementedError

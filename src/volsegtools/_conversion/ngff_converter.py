@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import override
 
 import ngff_zarr as nz
 
@@ -12,13 +13,16 @@ from volsegtools.abc import Converter
 
 class NGFFConverter(Converter):
     @property
-    def supported_suffixes(self):
+    @override
+    def supported_suffixes(self) -> list[str]:
         return ["zarr", "ome.zarr"]
 
     @property
+    @override
     def supports_compression(self) -> bool:
         return False
 
+    @override
     async def convert_volume(
         self,
         input_path: Path,
@@ -26,6 +30,7 @@ class NGFFConverter(Converter):
     ) -> list[DataSet]:
         return self._convert(input_path, context, DataKind.VOLUME)
 
+    @override
     async def convert_segmentation(
         self,
         input_path: Path,
@@ -80,9 +85,3 @@ class NGFFConverter(Converter):
                 channel.set_data(channel_data.rechunk("auto"), DaskBackend)
 
         return [dataset]
-
-    async def collect_annotations(self, input_path, context) -> None:
-        raise NotImplementedError
-
-    async def collect_metadata(self, input_path, context) -> None:
-        raise NotImplementedError

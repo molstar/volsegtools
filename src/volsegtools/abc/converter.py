@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Protocol
+import abc
 
 from volsegtools._model import PipelineContext
 from volsegtools._storage.data_set import DataSet
@@ -7,12 +7,13 @@ from volsegtools._storage.data_set import DataSet
 # TODO: fix documentation
 
 
-class Converter(Protocol):
+class Converter(abc.ABC):
     """Converts the contents of some file format into the internal data
     structure that is then going to be used further in the processing.
     """
 
     @property
+    @abc.abstractmethod
     def supported_suffixes(self) -> list[str]:
         """Returns the list of supported file suffixes.
 
@@ -28,6 +29,7 @@ class Converter(Protocol):
         ...
 
     @property
+    @abc.abstractmethod
     def supports_compression(self) -> bool:
         """Returns the list of supported file suffixes.
 
@@ -58,6 +60,7 @@ class Converter(Protocol):
         """
         return suffix in self.supported_suffixes
 
+    @abc.abstractmethod
     async def convert_volume(
         self,
         input_path: Path,
@@ -75,8 +78,9 @@ class Converter(Protocol):
         list[DataSet]
             List of datasets in internal format.
         """
-        ...
+        return []
 
+    @abc.abstractmethod
     async def convert_segmentation(
         self,
         input_path: Path,
@@ -94,7 +98,7 @@ class Converter(Protocol):
         list[DataSet]
             List of datasets in internal format.
         """
-        ...
+        return []
 
     async def collect_metadata(
         self,
@@ -116,7 +120,7 @@ class Converter(Protocol):
         list[DataSet]
             List of datasets in internal format.
         """
-        ...
+        return []
 
     async def collect_annotations(
         self,
@@ -138,4 +142,4 @@ class Converter(Protocol):
         list[DataSet]
             List of datasets in internal format.
         """
-        ...
+        return []

@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import logging
+from typing import override
 
 import dask.array as da
 import mrcfile
@@ -20,14 +21,19 @@ vst_logger = logging.getLogger("volsegtools")
 
 
 class MRCConverter(Converter):
+    """Converter for MRC format."""
+
     @property
-    def supported_suffixes(self):
+    @override
+    def supported_suffixes(self) -> list[str]:
         return ["mrc", "map", "ccp4"]
 
     @property
+    @override
     def supports_compression(self) -> bool:
         return True
 
+    @override
     async def convert_volume(
         self,
         input_path: Path,
@@ -67,6 +73,7 @@ class MRCConverter(Converter):
         channel.set_data(array, DaskBackend)
         return [data_set]
 
+    @override
     async def convert_segmentation(
         self,
         input_path: Path,
@@ -76,12 +83,6 @@ class MRCConverter(Converter):
         for ds in data_sets:
             ds.metadata.kind = DataKind.SEGMENTATION_VOLUME
         return data_sets
-
-    async def collect_annotations(self, input_path, context) -> None:
-        pass
-
-    async def collect_metadata(self, input_path, context) -> None:
-        raise NotImplementedError
 
     def _collect_data_set_metadata(
         self, file, mrc_header, array, kind

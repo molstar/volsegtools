@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import override
 
 import logging
 
@@ -14,16 +15,21 @@ vst_logger = logging.getLogger("volsegtools")
 
 
 class NiiConverter(Converter):
+    """Converter for formats supported by the NiBabel."""
+
     @property
-    def supported_suffixes(self):
+    @override
+    def supported_suffixes(self) -> list[str]:
         # Chosen from the NiBabel testing files
         # https://github.com/nipy/nibabel/tree/master/nibabel/tests/data
         return ["mnc", "nii", "PAR", "rst", "dcm", "HEAD", "tck", "trk"]
 
     @property
+    @override
     def supports_compression(self) -> bool:
         return False
 
+    @override
     async def convert_volume(
         self,
         input_path: Path,
@@ -31,6 +37,7 @@ class NiiConverter(Converter):
     ) -> list[DataSet]:
         raise RuntimeError("Cannot convert mesh to volume")
 
+    @override
     async def convert_segmentation(
         self,
         input_path: Path,
@@ -64,9 +71,3 @@ class NiiConverter(Converter):
         channel.set_data(data, NumPyBackend)
 
         return [data_set]
-
-    async def collect_annotations(self, input_path, context) -> None:
-        raise NotImplementedError
-
-    async def collect_metadata(self, input_path, context) -> None:
-        raise NotImplementedError

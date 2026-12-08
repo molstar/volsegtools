@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import override
 
 import logging
 
@@ -16,14 +17,18 @@ vst_logger = logging.getLogger("volsegtools")
 
 
 class CZIConverter(Converter):
+    """Converter for the CZI from Zeiss format."""
     @property
-    def supported_suffixes(self):
+    @override
+    def supported_suffixes(self) -> list[str]:
         return ["czi"]
 
     @property
+    @override
     def supports_compression(self) -> bool:
         return False
 
+    @override
     async def convert_volume(
         self,
         input_path: Path,
@@ -93,6 +98,7 @@ class CZIConverter(Converter):
 
         return datasets
 
+    @override
     async def convert_segmentation(
         self,
         input_path: Path,
@@ -102,9 +108,3 @@ class CZIConverter(Converter):
         for ds in data_sets:
             ds.metadata.kind = DataKind.SEGMENTATION_VOLUME
         return data_sets
-
-    async def collect_annotations(self, input_path, context) -> None:
-        raise NotImplementedError
-
-    async def collect_metadata(self, input_path, context) -> None:
-        raise NotImplementedError
