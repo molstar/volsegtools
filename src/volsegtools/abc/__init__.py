@@ -11,7 +11,6 @@ from .converter import Converter
 from .downsampling_strategy import DataType, DownsamplingStrategy, TData
 from .post_conversion_step import PostConversionStep
 from .post_processing_step import PostProcessingStep
-from .processing_pipeline import ProcessingPipeline
 from .serializer import Serializer
 
 __all__ = [
@@ -23,7 +22,6 @@ __all__ = [
     "DownsamplingStrategy",
     "PostConversionStep",
     "PostProcessingStep",
-    "ProcessingPipeline",
     "Serializer",
     "TData",
 ]
