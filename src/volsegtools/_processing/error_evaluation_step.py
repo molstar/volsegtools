@@ -177,7 +177,9 @@ class ErrorReporter(Protocol):
     def report(self, records: Sequence[ErrorRecord]) -> None: ...
 
 
-class ConsoleErrorReporter:
+class ConsoleErrorReporter(ErrorReporter):
+    """Error reporter for the console."""
+
     @override
     def report(self, records: Sequence[ErrorRecord]) -> None:
         serialized = [record.model_dump(mode="json") for record in records]
@@ -188,7 +190,9 @@ class ConsoleErrorReporter:
         print(yaml.dump(serialized, sort_keys=False))
 
 
-class JSONErrorReporter:
+class JSONErrorReporter(ErrorReporter):
+    """Error report that serialized into JSON."""
+
     def __init__(self, output_path: Path):
         self.output_path = output_path
 
