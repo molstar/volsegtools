@@ -10,6 +10,7 @@ from .common import (
     calculate_dimensions,
     calculate_steps,
     calculate_threshold_for_resolution,
+    shifted_origin_from_block,
 )
 from .continuous_interpolation import (
     InterpolationBased,
@@ -53,4 +54,5 @@ __all__ = [
     "calculate_dimensions",
     "calculate_steps",
     "calculate_threshold_for_resolution",
+    "shifted_origin_from_block",
 ]

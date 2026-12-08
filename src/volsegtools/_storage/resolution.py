@@ -42,6 +42,12 @@ class Resolution:
             root = Path("volume_data")
         return root / self.data_set.metadata.id / f"resolution_{self.metadata.id}"
 
+    @property
+    def origin(self) -> AxisValues:
+        if self.metadata.origin is not None:
+            return self.metadata.origin
+        return self.parent.metadata.origin
+
     def __iter__(self) -> Iterator[TimeFrame]:
         yield from self.time_frames
 

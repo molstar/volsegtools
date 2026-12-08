@@ -34,6 +34,7 @@ Helper Functions
    calculate_dimensions
    calculate_steps
    calculate_threshold_for_resolution
+   shifted_origin_from_block
 
 
 Other

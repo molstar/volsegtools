@@ -68,6 +68,7 @@ from ._downsampling import (
     calculate_dimensions,
     calculate_steps,
     calculate_threshold_for_resolution,
+    shifted_origin_from_block,
 )
 from ._model import (
     ChannelMetadata,
@@ -249,6 +250,7 @@ __all__ = [
     "id_from_filepath",
     "info_from_file_path",
     "logger",
+    "shifted_origin_from_block",
     "to_angstrom",
     "to_micrometer",
     "typing",

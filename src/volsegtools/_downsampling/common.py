@@ -1,7 +1,43 @@
 import math
 
-from volsegtools._core import Bytes
+from volsegtools._core import AxisValues, Bytes
 from volsegtools._storage import Channel
+
+
+def shifted_origin_from_block(
+    origin: AxisValues, voxel_size: AxisValues, factor: float, level: int = 1
+) -> AxisValues:
+    """Calculate shift of the origin for methods using block-based methods.
+
+    Some methods rely on using blocks to do some kind of downsampling. But the
+    midpoint of said methods is usually located between sampled points.
+    Therefore, there is then happening a drift of the lattice in the direction
+    of the calculation.
+
+    We have to compensate this drift by shifting the origin in the opposite
+    direction.
+
+    Parameters
+    ----------
+    origin
+        Original origin.
+    voxel_size
+        Original voxel size.
+    factor
+        Downsampling factor of a given downsampling method.
+    level
+        Current resolution level.
+    Returns
+    -------
+    AxisValues
+        Shifted origin representing the correct sampling.
+    """
+    shift = (factor**level - 1) / 2
+    return AxisValues(
+        origin.x + voxel_size.x * shift,
+        origin.y + voxel_size.y * shift,
+        origin.z + voxel_size.z * shift,
+    )
 
 
 def calculate_approx_downsampled_sizes(

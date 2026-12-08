@@ -54,9 +54,9 @@ class MRCSerializer(Serializer):
                 mrc.header.nystart = 0
                 mrc.header.nzstart = 0
 
-                mrc.header.origin.x = data_set.metadata.origin.x
-                mrc.header.origin.y = data_set.metadata.origin.y
-                mrc.header.origin.z = data_set.metadata.origin.z
+                mrc.header.origin.x = channel.resolution.origin.x
+                mrc.header.origin.y = channel.resolution.origin.y
+                mrc.header.origin.z = channel.resolution.origin.z
 
                 mrc.update_header_stats()
 

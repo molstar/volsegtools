@@ -61,6 +61,22 @@ class ResolutionMetadata(pydantic.BaseModel):
     channel have the same lattice dimensions.
     """
 
+    origin: AxisValues | None = None
+    """
+    Origin specific for this resolution. It is possible that some method has
+    shifted the origin slightly. Use parent's origin if None.
+    """
+
+    @pydantic.computed_field
+    @property
+    def voxel_size(self) -> AxisValues:
+        """Physical cell size of this resolution."""
+        return AxisValues(
+            self.cell_size.x / self.lattice_shape.x,
+            self.cell_size.y / self.lattice_shape.y,
+            self.cell_size.z / self.lattice_shape.z,
+        )
+
 
 class TimeFrameMetadata(pydantic.BaseModel):
     """Metadata related to a single time frame."""

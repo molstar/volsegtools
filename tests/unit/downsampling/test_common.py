@@ -167,3 +167,45 @@ def test_calculation_of_dimensions_0_dimensions_returns_empty(input):
 def test_invalid_factor_in_dimensions_calculation(channel, factor):
     with pytest.raises(RuntimeError):
         vst.calculate_dimensions(channel, factor)
+
+
+@pytest.mark.parametrize(
+    "origin, level, shifted",
+    [
+        (
+            vst.AxisValues(0, 0, 0),
+            1,
+            vst.AxisValues(0.5, 1, 1.5),
+        ),
+        (
+            vst.AxisValues(0, 0, 0),
+            2,
+            vst.AxisValues(1.5, 3.0, 4.5),
+        ),
+        (
+            vst.AxisValues(0, 0, 0),
+            3,
+            vst.AxisValues(3.5, 7.0, 10.5),
+        ),
+        (
+            vst.AxisValues(1, 2, 3),
+            1,
+            vst.AxisValues(1.5, 3.0, 4.5),
+        ),
+        (
+            vst.AxisValues(1, 2, 3),
+            2,
+            vst.AxisValues(2.5, 5.0, 7.5),
+        ),
+        (
+            vst.AxisValues(1, 2, 3),
+            3,
+            vst.AxisValues(4.5, 9.0, 13.5),
+        ),
+    ],
+)
+def test_shifted_origin_from_block(origin, level, shifted):
+    assert (
+        vst.shifted_origin_from_block(origin, vst.AxisValues(1, 2, 3), 2, level)
+        == shifted
+    )

@@ -386,6 +386,11 @@ class ProcessingPipeline(volsegtools.abc.ProcessingPipeline):
                 if is_new:
                     resolution.metadata.cell_size = lowest_resolution.metadata.cell_size
                     resolution.metadata.lattice_shape = lattice_shape
+                    resolution.metadata.origin = downsampler.downsampled_origin(
+                        lowest_resolution.origin,
+                        lowest_resolution.metadata.voxel_size,
+                        idx - lowest_resolution.metadata.id,
+                    )
 
                 frame, _ = resolution.get_time_frame(frame.metadata.id)
                 new_channel = frame.add_channel(channel.metadata.id)

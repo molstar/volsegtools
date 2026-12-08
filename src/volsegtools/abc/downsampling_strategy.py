@@ -3,6 +3,7 @@ from typing import Protocol, TypeVar
 
 import trimesh
 
+from volsegtools._core import AxisValues
 from volsegtools._model import PipelineContext
 from volsegtools._storage import Channel
 
@@ -12,6 +13,31 @@ TData = TypeVar("TData", bound=DataType)
 
 class DownsamplingStrategy(Protocol[TData]):
     """Downsamples given data."""
+
+    def downsampled_origin(
+        self, origin: AxisValues, voxel_size: AxisValues, level: int
+    ) -> AxisValues:
+        """Calculate new origin of the downsampled dataset.
+
+        It is required to reimplement only for some methods. Namely for methods
+        that are based on some kind of calculation that needs the kernel to be
+        aligned with correct cells.
+
+        Parameters
+        ----------
+        origin
+            Original origin.
+        voxel_size
+            Original voxel size.
+        level
+            Current downsampling level.
+        Returns
+        -------
+        AxisValues
+            Origin that is adjusted for given downsampled method.
+
+        """
+        return origin
 
     def execute(
         self,

@@ -9,6 +9,8 @@ import dask_image.ndinterp
 import numpy as np
 
 from volsegtools._downsampling.common import calculate_steps
+from volsegtools._core import AxisValues
+from volsegtools._downsampling.common import calculate_steps, shifted_origin_from_block
 from volsegtools._model.pipeline_state import PipelineContext
 from volsegtools._processing.dask_backend import DaskBackend
 from volsegtools._storage.channel import Channel
@@ -27,6 +29,11 @@ class SplineOrder(enum.IntEnum):
 
 class InterpolationBased(DownsamplingStrategy[Channel]):
     """Base class for downsampling methods based on spline interpolation."""
+
+    def downsampled_origin(
+        self, origin: AxisValues, voxel_size: AxisValues, level: int
+    ) -> AxisValues:
+        return shifted_origin_from_block(origin, voxel_size, self.zoom, level)
 
     def __init__(self, order: SplineOrder, zoom: float):
         """

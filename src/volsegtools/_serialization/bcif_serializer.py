@@ -139,7 +139,7 @@ class _VolumeData3DInfoDesc(CategoryDesc):
         lattice_shape = resolution.metadata.lattice_shape.to_tuple()
         axis_order = data_set.metadata.axis_order.to_tuple(dtype=int)
 
-        origin = data_set.metadata.origin
+        origin = resolution.origin
         cell_size = resolution.metadata.cell_size
 
         origin_values = [

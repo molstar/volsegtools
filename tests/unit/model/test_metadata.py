@@ -36,6 +36,11 @@ def test_dataset_metadata_default_values():
     assert info.unit == vst.UnitKind.UNKNOWN
 
 
+def test_dataset_metadata_refuses_wrong_axis_order():
+    with pytest.raises(ValueError, match="Axis order must be permutation"):
+        vst.DataSetMetadata(axis_order=vst.AxisValues(0, 0, 0))
+
+
 def test_resolution_metadata_default_values():
     info = vst.ResolutionMetadata()
     assert info.id == -1
@@ -46,6 +51,27 @@ def test_resolution_metadata_default_values():
 def test_time_frame_metadata():
     info = vst.TimeFrameMetadata()
     assert info.id == -1
+
+
+@pytest.mark.parametrize(
+    "resolution, voxel_size",
+    [
+        (
+            vst.ResolutionMetadata(
+                cell_size=vst.AxisValues(1, 2, 3), lattice_shape=vst.AxisValues(1, 2, 3)
+            ),
+            vst.AxisValues(1, 1, 1),
+        ),
+        (
+            vst.ResolutionMetadata(
+                cell_size=vst.AxisValues(1, 1, 1), lattice_shape=vst.AxisValues(1, 2, 4)
+            ),
+            vst.AxisValues(1, 0.5, 0.25),
+        ),
+    ],
+)
+def test_getting_voxel_size_from_resolution(resolution, voxel_size):
+    assert resolution.voxel_size == voxel_size
 
 
 # I have been burned by not understanding the default implementation of
