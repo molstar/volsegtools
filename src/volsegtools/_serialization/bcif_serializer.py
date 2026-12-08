@@ -129,14 +129,17 @@ class _VolumeData3DInfoDesc(CategoryDesc):
     name = "volume_data_3d_info"
 
     @staticmethod
-    def get_row_count(_) -> int:
+    @override
+    def get_row_count(data) -> int:
         return 1
 
     @staticmethod
-    def get_field_descriptors(channel: Channel) -> Collection[Field]:
+    @override
+    def get_field_descriptors(data: Channel) -> Collection[Field]:
         def volume_server_encoder(_):
             return BYTE_ARRAY
 
+        channel = data
         data_set = channel.data_set
         resolution = channel.resolution
 
@@ -335,10 +338,12 @@ class _DensityServerResultDesc(CategoryDesc):
     name = "density_server_result"
 
     @staticmethod
-    def get_row_count(_) -> int:
+    @override
+    def get_row_count(data) -> int:
         return 1
 
     @staticmethod
+    @override
     def get_field_descriptors(data) -> Collection[Field]:
         return [
             Field.strings(name="query_type", value=lambda d, i: "box"),
@@ -355,10 +360,12 @@ class _VolumeData3DDesc(CategoryDesc):
         _VolumeData3DDesc.encoder_fn = lambda _: encoder
 
     @staticmethod
+    @override
     def get_row_count(data: np.ndarray) -> int:
         return data.size
 
     @staticmethod
+    @override
     def get_field_descriptors(data: np.ndarray) -> Collection[Field]:
         return [
             Field.number_array(
