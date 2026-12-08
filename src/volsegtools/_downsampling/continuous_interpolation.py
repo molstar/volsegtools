@@ -9,7 +9,6 @@ import dask.array as da
 import dask_image.ndinterp
 import numpy as np
 
-from volsegtools._downsampling.common import calculate_steps
 from volsegtools._core import AxisValues
 from volsegtools._downsampling.common import calculate_steps, shifted_origin_from_block
 from volsegtools._model.pipeline_state import PipelineContext
