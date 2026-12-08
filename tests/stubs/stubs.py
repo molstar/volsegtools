@@ -7,6 +7,9 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 import numpy.typing as npt
 
+from volsegtools._core import AxisValues, DataKind, UnitKind
+from volsegtools._model import DescriptiveStatistics
+
 if TYPE_CHECKING:
     from collections.abc import Iterable
     from pathlib import Path
@@ -258,10 +261,13 @@ class StubHandle:
 
 
 class StubMetadata:
-    def __init__(self, kind=None, id="stub", resolution=0):
+    def __init__(self, kind=DataKind.VOLUME, id="stub", resolution=0):
         self.kind = kind
         self.id = id
         self.resolution = resolution
+        self.origin = AxisValues(1, 2, 3)
+        self.axis_order = AxisValues(0, 1, 2)
+        self.unit = (UnitKind.UNKNOWN,)
 
     def model_copy(self, deep=False):
         return StubMetadata(
@@ -281,7 +287,7 @@ class StubChannel:
         dtype: npt.DTypeLike | None = None,
     ):
         self.parent = parent
-        self.metadata = SimpleNamespace(id=id)
+        self.metadata = SimpleNamespace(id=id, statistics=DescriptiveStatistics())
         self.handle = StubHandle(nbytes, data=data, dtype=dtype)
 
     @property
@@ -352,7 +358,9 @@ class StubTimeFrame:
 class StubResolution:
     def __init__(self, parent=None, id: int = 0):
         self.parent = parent
-        self.metadata = SimpleNamespace(id=id)
+        self.metadata = SimpleNamespace(
+            id=id, cell_size=AxisValues(), lattice_shape=AxisValues()
+        )
         self.time_frames: list[StubTimeFrame] = []
 
     def add_time_frame(self, id: int = -1) -> StubTimeFrame:
