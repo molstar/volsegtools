@@ -239,6 +239,9 @@ class ProcessingPipeline(volsegtools.abc.ProcessingPipeline):
 
         if not self.keep_original:
             for dataset in datasets:
+                if len(dataset.resolutions) <= 1:
+                    vst_logger.warning("No more resolutions produced, stopping")
+                    return []
                 dataset.resolutions = dataset.resolutions[1:]
 
         serialized_files = _flatten([await self.serialize(ds) for ds in datasets])
