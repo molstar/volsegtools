@@ -217,11 +217,11 @@ class ProcessingPipeline(volsegtools.abc.ProcessingPipeline):
         metadata_files: list[Path] | None = None,
         annotation_files: list[Path] | None = None,
     ) -> list[Path]:
-        volumes, segmentations, metadata, annotations = await asyncio.gather(
-            self.convert_volumes(volume_files or []),
-            self.convert_segmentations(segmentation_files or []),
-            self.collect_metadata(metadata_files or []),
-            self.collect_annotation(annotation_files or []),
+        volumes, segmentations, metadata, annotations = (
+            await self.convert_volumes(volume_files or []),
+            await self.convert_segmentations(segmentation_files or []),
+            await self.collect_metadata(metadata_files or []),
+            await self.collect_annotation(annotation_files or []),
         )
 
         datasets = await self.apply_post_conversion_steps(
@@ -231,16 +231,14 @@ class ProcessingPipeline(volsegtools.abc.ProcessingPipeline):
             annotations,
         )
 
-        datasets = await asyncio.gather(*map(self.downsample, datasets))
-
+        datasets = [await self.downsample(ds) for ds in datasets]
         datasets = await self.apply_post_processing_steps(datasets)
 
         if not self.keep_original:
             for dataset in datasets:
                 dataset.resolutions = dataset.resolutions[1:]
 
-        serialized_files = await asyncio.gather(*map(self.serialize, datasets))
-        serialized_files = _flatten(serialized_files)
+        serialized_files = _flatten([await self.serialize(ds) for ds in datasets])
         output_files = await self.bundle(serialized_files)
         return [file.resolve() for file in output_files]
 
@@ -323,6 +321,8 @@ class ProcessingPipeline(volsegtools.abc.ProcessingPipeline):
     async def downsample(self, dataset: DataSet) -> DataSet:
         downsampler = self._downsampler_map.get(dataset.metadata.kind)
 
+        vst_logger.info(f"... dataset: '{dataset.metadata.id}'")
+
         if downsampler is None:
             msg = f"There is no downsampler for '{dataset.metadata.kind}'."
             vst_logger.error(msg)
@@ -390,7 +390,9 @@ class ProcessingPipeline(volsegtools.abc.ProcessingPipeline):
                     )
                 )
 
-        vst_logger.info(f"... number of resolution levels: {len(dataset.resolutions)}")
+        vst_logger.info(
+            f"... number of new resolution levels: {len(dataset.resolutions) - 1}"
+        )
 
         return dataset
 
