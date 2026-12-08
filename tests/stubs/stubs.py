@@ -362,6 +362,7 @@ class StubResolution:
             id=id, cell_size=AxisValues(), lattice_shape=AxisValues()
         )
         self.time_frames: list[StubTimeFrame] = []
+        self.origin = AxisValues(0, 0, 0)
 
     def add_time_frame(self, id: int = -1) -> StubTimeFrame:
         if id == -1:
