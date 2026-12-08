@@ -1,5 +1,7 @@
 from collections.abc import Iterator
-from typing import Protocol, TypeVar
+from typing import TypeVar
+
+import abc
 
 import trimesh
 
@@ -11,7 +13,7 @@ DataType = Channel | trimesh.Trimesh
 TData = TypeVar("TData", bound=DataType)
 
 
-class DownsamplingStrategy(Protocol[TData]):
+class DownsamplingStrategy[TData](abc.ABC):
     """Downsamples given data."""
 
     def downsampled_origin(
@@ -39,6 +41,7 @@ class DownsamplingStrategy(Protocol[TData]):
         """
         return origin
 
+    @abc.abstractmethod
     def execute(
         self,
         data: TData,
