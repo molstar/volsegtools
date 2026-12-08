@@ -31,11 +31,6 @@ class SplineOrder(enum.IntEnum):
 class InterpolationBased(DownsamplingStrategy[Channel]):
     """Base class for downsampling methods based on spline interpolation."""
 
-    def downsampled_origin(
-        self, origin: AxisValues, voxel_size: AxisValues, level: int
-    ) -> AxisValues:
-        return shifted_origin_from_block(origin, voxel_size, self.zoom, level)
-
     def __init__(self, order: SplineOrder, zoom: float):
         """
         Parameters
@@ -60,6 +55,12 @@ class InterpolationBased(DownsamplingStrategy[Channel]):
 
         self.order = order
         self.zoom = 1 / zoom
+
+    @override
+    def downsampled_origin(
+        self, origin: AxisValues, voxel_size: AxisValues, level: int
+    ) -> AxisValues:
+        return shifted_origin_from_block(origin, voxel_size, self.factor, level)
 
     @property
     @override
