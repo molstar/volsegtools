@@ -27,3 +27,14 @@ def test_valid_values_for_multi_enum(value, kind):
 def test_invalid_values_for_multi_enum(wrong_value):
     with pytest.raises(ValueError):
         TestKind(wrong_value)
+
+
+@pytest.mark.parametrize(
+    "enum_value, values",
+    [
+        (TestKind.FIRST, ("first", "1.", "1st")),
+        (TestKind.SECOND, ("second", "2.", "2nd")),
+    ],
+)
+def test_it_is_possible_to_get_values_from_enum(enum_value, values):
+    assert enum_value.values == values
