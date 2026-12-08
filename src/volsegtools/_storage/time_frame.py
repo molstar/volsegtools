@@ -63,7 +63,33 @@ class TimeFrame:
         self.channels.append(Channel(self, id))
         return self.channels[-1]
 
-    def add_mesh(self, id):
+    def add_mesh(self, id: int | None = None) -> Mesh:
+        """Add a new mesh to this time frame.
+
+        Parameters
+        ----------
+        id
+            Either it is the desired id of the mesh, or you do not have to
+            provide any and then the time frame is going to assign its own.
+
+        Raises
+        ------
+        RuntimeError
+            If mesh with the same id is already present.
+
+        Returns
+        -------
+        Mesh
+            New mesh associated with this time frame.
+        """
+        if id is None:
+            id = len(self.meshes)
+
+        if any(x.metadata.id == id for x in self.meshes):
+            raise RuntimeError(
+                f"Mesh '{id}' is already present in time frame '{self.metadata.id}"
+            )
+
         self.meshes.append(Mesh(self, id))
         return self.meshes[-1]
 
