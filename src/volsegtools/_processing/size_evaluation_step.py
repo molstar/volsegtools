@@ -13,7 +13,10 @@ vst_logger = logging.getLogger("volsegtools")
 
 
 class SizeReporter(Protocol):
-    def report(self, channel, size_in_bytes, label): ...
+    """Represents a class that shall report information about artifact size."""
+    def report(self, channel, size_in_bytes, label):
+        """Report size of given artifact"""
+        ...
 
 
 class ConsoleSizeReporter(SizeReporter):
