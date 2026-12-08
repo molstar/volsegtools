@@ -2,6 +2,7 @@ from pathlib import Path
 from typing import Protocol
 
 from volsegtools._model import PipelineContext
+from volsegtools._storage.common import SerializedFileInfo
 
 
 class Bundler(Protocol):
@@ -13,7 +14,7 @@ class Bundler(Protocol):
 
     def bundle(
         self,
-        data_paths: list[Path],
+        data_paths: list[SerializedFileInfo],
         output_path: Path,
         context: PipelineContext,
     ) -> list[Path]:
