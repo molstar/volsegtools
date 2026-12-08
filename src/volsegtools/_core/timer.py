@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Any, Protocol
+from typing import Any, Protocol, override
 
 import datetime as dt
 import json
@@ -346,6 +346,7 @@ class ConsoleTimerReporter(TimerReporter):
 
         return part / total * 100.0
 
+    @override
     def report(self, timer_data) -> None:
         total_time = timer_data["total_time"]
 
@@ -415,6 +416,7 @@ class JSONTimerReporter(TimerReporter):
 
         return record
 
+    @override
     def report(self, timer_data):
         records = []
         stage_idx = 1

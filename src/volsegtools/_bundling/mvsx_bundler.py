@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import override
 
 import collections
 import itertools
@@ -47,6 +48,7 @@ class MVSXBundler(Bundler):
 
     DEFAULT_OPACITY = 0.5
 
+    @override
     def bundle(
         self,
         data_paths: list[SerializedFileInfo],

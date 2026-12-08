@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import override
 
 import collections
 import itertools
@@ -13,6 +14,7 @@ vst_logger = logging.getLogger("volsegtools")
 
 
 class ResolutionZipBundler(Bundler):
+    @override
     def bundle(
         self,
         data_paths: list[Path],

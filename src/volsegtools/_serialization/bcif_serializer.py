@@ -1,5 +1,6 @@
 from collections.abc import Collection
 from pathlib import Path
+from typing import Any, cast, override
 
 import logging
 
@@ -82,6 +83,7 @@ class BCIFSerializer(Serializer):
             return BCIFSerializer._discrete_volume_encoder(level, channel)
         return BCIFSerializer._continuous_volume_encoder(level, channel)
 
+    @override
     async def serialize(
         self,
         data_set: DataSet,

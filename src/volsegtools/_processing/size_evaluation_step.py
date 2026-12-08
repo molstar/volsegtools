@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Protocol
+from typing import Protocol, override
 
 import json
 import logging
@@ -20,6 +20,7 @@ class ConsoleSizeReporter(SizeReporter):
     FLOAT_PRECISION_PADDING = 5
     DOT_CHARACTER_PADDING = 1
 
+    @override
     def report(self, channel, size_in_bytes, label):
         print("--------------------------------------------------------------")
         print(
@@ -53,6 +54,7 @@ class JSONSizeReporter(SizeReporter):
     def __init__(self, output_path: Path):
         self.output_path = output_path
 
+    @override
     def report(self, channel, size_in_bytes, label):
         sizes = []
         if self.output_path.exists():
@@ -88,6 +90,7 @@ class SizeEvaluationStep(PostProcessingStep):
         self.reporter = reporter
         self.label = label
 
+    @override
     async def execute(
         self,
         data_sets: list[DataSet],

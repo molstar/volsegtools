@@ -29,6 +29,7 @@ class Smoothing(DownsamplingStrategy[Channel]):
     def factor(self) -> float:
         return 2.0
 
+    @override
     def execute(self, data: Channel, context: PipelineContext) -> Iterator[Channel]:
         if 1 in data.handle.shape:
             yield from []
@@ -69,6 +70,7 @@ class SeparatedSmoothing(DownsamplingStrategy[Channel]):
         kernel = np.exp(-(x**2) / (2 * self.sigma**2))
         return kernel / kernel.sum()
 
+    @override
     def execute(self, data: Channel, context: PipelineContext) -> Iterator[Channel]:
         kernel = self.calculate_convolution_kernel()
 
@@ -111,6 +113,7 @@ class StridedSmoothing(DownsamplingStrategy[Channel]):
     def factor(self) -> float:
         return 2.0
 
+    @override
     def execute(
         self,
         data: Channel,

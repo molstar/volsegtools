@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from typing import override
 
 import logging
 
@@ -32,6 +33,7 @@ class SmoothingStep(PostProcessingStep):
         kernel = np.exp(-(x**2) / (2 * 1**2))
         return kernel / kernel.sum()
 
+    @override
     async def execute(
         self,
         datasets: list[DataSet],

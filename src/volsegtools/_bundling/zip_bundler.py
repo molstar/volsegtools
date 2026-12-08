@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import override
 
 import logging
 import zipfile
@@ -11,6 +12,7 @@ vst_logger = logging.getLogger("volsegtools")
 
 
 class ZipBundler(Bundler):
+    @override
     def bundle(
         self,
         data_paths: list[Path],

@@ -1,4 +1,4 @@
-from typing import Any
+from typing import Any, override
 
 import trimesh
 import zarr
@@ -18,10 +18,12 @@ class MeshBackend(ComputationBackend):
     """
 
     @staticmethod
+    @override
     def get_name() -> str:
         return "mesh"
 
     @staticmethod
+    @override
     def load_from_zarr(zarr_object: ZarrObject) -> trimesh.Trimesh:
         if isinstance(zarr_object, zarr.Array):
             raise RuntimeError("Cannot load mesh from array")
@@ -33,10 +35,12 @@ class MeshBackend(ComputationBackend):
         )
 
     @staticmethod
+    @override
     def calculate_statistics(_: Any) -> DescriptiveStatistics:
         return NotImplemented()
 
     @staticmethod
+    @override
     def store_to_zarr(array: trimesh.Trimesh, target_zarr: ZarrObject) -> None:
         # Alias for better work
         mesh = array

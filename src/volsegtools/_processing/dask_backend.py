@@ -1,3 +1,5 @@
+from typing import override
+
 import dask.array as da
 import zarr
 
@@ -22,10 +24,12 @@ class DaskBackend(ComputationBackend[da.Array]):
     """
 
     @staticmethod
+    @override
     def get_name() -> str:
         return "dask"
 
     @staticmethod
+    @override
     def load_from_zarr(zarr_object: ZarrObject) -> da.Array:
         if isinstance(zarr_object, zarr.Group):
             raise RuntimeError("Cannot load dask array from group")
@@ -35,6 +39,7 @@ class DaskBackend(ComputationBackend[da.Array]):
         )
 
     @staticmethod
+    @override
     def calculate_statistics(array: da.Array) -> DescriptiveStatistics:
         array = da.from_zarr(array)
         stats = da.compute(
@@ -47,6 +52,7 @@ class DaskBackend(ComputationBackend[da.Array]):
         return DescriptiveStatistics(*stats)
 
     @staticmethod
+    @override
     def store_to_zarr(array: da.Array, target_zarr: ZarrObject) -> None:
         if isinstance(target_zarr, zarr.Group):
             raise RuntimeError("Cannot store dask array to group")

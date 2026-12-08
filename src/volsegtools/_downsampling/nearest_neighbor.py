@@ -23,6 +23,7 @@ class NearestNeighbor(DownsamplingStrategy[Channel]):
     def factor(self) -> float:
         return float(self._factor)
 
+    @override
     def execute(self, data: Channel, context: PipelineContext) -> Iterator[Channel]:
         lattice = data.handle.get_lattice(DaskBackend)
 

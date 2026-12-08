@@ -45,6 +45,7 @@ class PoolingDownsamplingStrategy(DownsamplingStrategy[Channel]):
     def factor(self) -> float:
         return float(self.block_size)
 
+    @override
     def execute(self, data: Channel, context: PipelineContext) -> Iterator[Channel]:
         lattice = data.handle.get_lattice(DaskBackend)
 

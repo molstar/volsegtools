@@ -1,5 +1,6 @@
 from collections.abc import Callable
 from pathlib import Path
+from typing import override
 
 import logging
 
@@ -41,6 +42,7 @@ class MeshSerializer(Serializer):
         """
         self.serialization_fn = mesh_serialization_fn
 
+    @override
     async def serialize(
         self,
         data_set: DataSet,

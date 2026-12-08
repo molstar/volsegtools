@@ -15,5 +15,6 @@ class Null(DownsamplingStrategy[TData]):
     def factor(self) -> float:
         return 0
 
+    @override
     def execute(self, data: TData, context: PipelineContext) -> Iterator[TData]:
         yield from []

@@ -1,3 +1,5 @@
+from typing import override
+
 import numpy as np
 
 from volsegtools._core.kernel import ConvolutionKernel
@@ -14,8 +16,10 @@ class Gaussian3DKernel(ConvolutionKernel):
         self._kernel_lattice = kernel / np.sum(kernel)
 
     @property
+    @override
     def size(self) -> int:
         return self._size
 
+    @override
     def as_ndarray(self) -> np.ndarray:
         return self._kernel_lattice

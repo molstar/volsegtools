@@ -20,7 +20,7 @@ so that are not doing any work twice.
 
 from collections.abc import Callable, Sequence
 from pathlib import Path
-from typing import Protocol, cast
+from typing import Protocol, cast, override
 
 import datetime as dt
 import enum
@@ -87,6 +87,7 @@ class ErrorFunctionAdapter(ErrorFunction):
         self.name = name
         self._fn = fn
 
+    @override
     def __call__(
         self,
         reference: da.Array,
@@ -177,6 +178,7 @@ class ErrorReporter(Protocol):
 
 
 class ConsoleErrorReporter:
+    @override
     def report(self, records: Sequence[ErrorRecord]) -> None:
         serialized = [record.model_dump(mode="json") for record in records]
 
@@ -190,6 +192,7 @@ class JSONErrorReporter:
     def __init__(self, output_path: Path):
         self.output_path = output_path
 
+    @override
     def report(self, records: Sequence[ErrorRecord]) -> None:
         existing: list = []
         if self.output_path.exists():
@@ -225,6 +228,7 @@ class HFEN(ErrorFunction):
     def __init__(self, sigma: float = 1.5):
         self.sigma = sigma
 
+    @override
     def __call__(
         self,
         reference: da.Array,
@@ -266,6 +270,7 @@ class VFM(ErrorFunction):
     def __init__(self, threshold: float = 0.0):
         self.threshold = threshold
 
+    @override
     def __call__(
         self,
         reference: da.Array,
@@ -290,6 +295,7 @@ class SSIM(ErrorFunction):
         self.win_size = win_size
         self.mask_threshold = mask_threshold
 
+    @override
     def __call__(
         self,
         reference: da.Array,
@@ -326,6 +332,7 @@ class SSIM(ErrorFunction):
 class MSE(ErrorFunction):
     name = "MSE"
 
+    @override
     def __call__(
         self,
         reference: da.Array,
@@ -338,6 +345,7 @@ class MSE(ErrorFunction):
 class MAE(ErrorFunction):
     name = "MAE"
 
+    @override
     def __call__(
         self,
         reference: da.Array,
@@ -350,6 +358,7 @@ class MAE(ErrorFunction):
 class RMSE(ErrorFunction):
     name = "RMSE"
 
+    @override
     def __call__(
         self,
         reference: da.Array,
@@ -362,6 +371,7 @@ class RMSE(ErrorFunction):
 class PSNR(ErrorFunction):
     name = "PSNR"
 
+    @override
     def __call__(
         self,
         reference: da.Array,
@@ -624,6 +634,7 @@ class ErrorEvaluationStep(PostProcessingStep):
         context.timer.push_event(f"Error evaluation of '{dataset.metadata.id}'")
         return records
 
+    @override
     async def execute(
         self,
         datasets: list[DataSet],

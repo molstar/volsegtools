@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import override
 
 import logging
 
@@ -16,6 +17,7 @@ vst_logger = logging.getLogger("volsegtools")
 
 
 class MRCSerializer(Serializer):
+    @override
     async def serialize(
         self,
         data_set: DataSet,
