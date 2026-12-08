@@ -6,7 +6,7 @@ from volsegtools._core import AxisValues, DataKind
 from volsegtools._core.axis_values import create_reorder_permutation
 from volsegtools._model import DataSetMetadata, PipelineContext, ResolutionMetadata
 from volsegtools._processing.dask_backend import DaskBackend
-from volsegtools._storage import DataSet
+from volsegtools._storage import DataSet, id_from_filepath
 from volsegtools.abc import Converter
 
 
@@ -24,17 +24,16 @@ class NGFFConverter(Converter):
         input_path: Path,
         context: PipelineContext,
     ) -> list[DataSet]:
-        return NGFFConverter._convert(input_path, context, DataKind.VOLUME)
+        return self._convert(input_path, context, DataKind.VOLUME)
 
     async def convert_segmentation(
         self,
         input_path: Path,
         context: PipelineContext,
     ) -> list[DataSet]:
-        return NGFFConverter._convert(input_path, context, DataKind.SEGMENTATION_VOLUME)
+        return self._convert(input_path, context, DataKind.SEGMENTATION_VOLUME)
 
-    @staticmethod
-    def _convert(input_path: Path, context: PipelineContext, kind: DataKind):
+    def _convert(self, input_path: Path, context: PipelineContext, kind: DataKind):
         pyramid = nz.from_ngff_zarr(input_path)
 
         if not pyramid.images:
@@ -51,16 +50,14 @@ class NGFFConverter(Converter):
         translation = tuple(original_res_img.translation[ax] for ax in "xyz")
         cell_size = tuple(shape[ax] * spacing[ax] for ax in "xyz")
 
-        if ".ome" in input_path.suffixes:
-            dataset_id = Path(".".join(str(input_path).split(".")[:-2])).stem
-        else:
-            dataset_id = input_path.stem
-
         info = DataSetMetadata(
             filename=str(input_path),
             axis_order=AxisValues(*order),
             origin=AxisValues(*translation),
-            id=dataset_id,
+            id=id_from_filepath(
+                input_path,
+                self.supported_suffixes,
+            ),
             kind=kind,
         )
         dataset = DataSet(context.working_store, info)

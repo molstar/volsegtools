@@ -8,7 +8,7 @@ import dask.array as da
 from volsegtools._core import AxisValues, DataKind
 from volsegtools._model import DataSetMetadata, PipelineContext, ResolutionMetadata
 from volsegtools._processing.dask_backend import DaskBackend
-from volsegtools._storage import DataSet
+from volsegtools._storage import DataSet, id_from_filepath
 from volsegtools.abc import Converter
 
 vst_logger = logging.getLogger("volsegtools")
@@ -61,7 +61,10 @@ class CIFConverter(Converter):
                     metadata["origin[1]"].get_float(0),
                     metadata["origin[2]"].get_float(0),
                 ),
-                id=input_path.stem,
+                id=id_from_filepath(
+                    input_path,
+                    self.supported_suffixes,
+                ),
                 kind=DataKind.VOLUME,
             )
 

@@ -7,7 +7,7 @@ import numpy as np
 from volsegtools._core import AxisValues, DataKind
 from volsegtools._model import DataSetMetadata, PipelineContext, ResolutionMetadata
 from volsegtools._processing import NumPyBackend
-from volsegtools._storage import DataSet
+from volsegtools._storage import DataSet, id_from_filepath
 from volsegtools.abc import Converter
 
 vst_logger = logging.getLogger("volsegtools")
@@ -39,7 +39,10 @@ class NumpyConverter(Converter):
 
         data_set_info = DataSetMetadata(
             filename=input_path.name,
-            id=input_path.stem,
+            id=id_from_filepath(
+                input_path,
+                self.supported_suffixes,
+            ),
             kind=DataKind.VOLUME,
         )
         data_set = DataSet(context.working_store, data_set_info)

@@ -11,7 +11,7 @@ import numpy as np
 from volsegtools._core import AxisValues, DataKind, unit_from_str
 from volsegtools._model import DataSetMetadata, PipelineContext, ResolutionMetadata
 from volsegtools._processing.dask_backend import DaskBackend
-from volsegtools._storage import DataSet
+from volsegtools._storage import DataSet, id_from_filepath
 from volsegtools.abc import Converter
 
 vst_logger = logging.getLogger("volsegtools")
@@ -155,7 +155,10 @@ class ImarisConverter(Converter):
             origin=AxisValues(
                 metadata["ExtMin0"], metadata["ExtMin1"], metadata["ExtMin2"]
             ),
-            id=input_path.stem,
+            id=id_from_filepath(
+                input_path,
+                self.supported_suffixes,
+            ),
             kind=DataKind.VOLUME,
         )
         data_set = DataSet(context.working_store, dataset_info)

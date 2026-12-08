@@ -8,7 +8,7 @@ import pyometiff as ome_tiff
 from volsegtools._core import AxisValues, DataKind
 from volsegtools._model import DataSetMetadata, PipelineContext, ResolutionMetadata
 from volsegtools._processing.dask_backend import DaskBackend
-from volsegtools._storage import DataSet
+from volsegtools._storage import DataSet, id_from_filepath
 from volsegtools.abc import Converter
 
 vst_logger = logging.getLogger("volsegtools")
@@ -55,11 +55,6 @@ class TIFFConverter(Converter):
         axes = filter(lambda x: x in ["X", "Y", "Z"], metadata["DimOrder BF Array"])
         axis_order = tuple("XYZ".index(ax) for ax in axes)
 
-        if ".ome" in input_path.suffixes:
-            dataset_id = Path(".".join(str(input_path).split(".")[:-2])).stem
-        else:
-            dataset_id = input_path.stem
-
         data_set_info = DataSetMetadata(
             filename=str(input_path),
             axis_order=AxisValues(*axis_order),
@@ -68,7 +63,10 @@ class TIFFConverter(Converter):
                 metadata["Plane"]["PositionY"],
                 metadata["Plane"]["PositionZ"],
             ),
-            id=dataset_id,
+            id=id_from_filepath(
+                input_path,
+                self.supported_suffixes,
+            ),
             kind=DataKind.VOLUME,
         )
         data_set = DataSet(context.working_store, data_set_info)

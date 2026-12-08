@@ -129,6 +129,7 @@ from ._storage import (
     Resolution,
     TimeFrame,
     create_file_name,
+    id_from_filepath,
     info_from_file_path,
 )
 
@@ -245,6 +246,7 @@ __all__ = [
     "create_builder",
     "create_file_name",
     "create_reorder_permutation",
+    "id_from_filepath",
     "info_from_file_path",
     "logger",
     "to_angstrom",

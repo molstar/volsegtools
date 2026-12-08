@@ -7,7 +7,7 @@ import nibabel as nib
 from volsegtools._core import AxisValues, DataKind
 from volsegtools._model import DataSetMetadata, PipelineContext, ResolutionMetadata
 from volsegtools._processing.numpy_backend import NumPyBackend
-from volsegtools._storage import DataSet
+from volsegtools._storage import DataSet, id_from_filepath
 from volsegtools.abc import Converter
 
 vst_logger = logging.getLogger("volsegtools")
@@ -45,7 +45,10 @@ class NiiConverter(Converter):
             filename=input_path.name,
             axis_order=AxisValues(0, 1, 2),
             origin=AxisValues(0, 0, 0),
-            id=input_path.name,
+            id=id_from_filepath(
+                input_path,
+                self.supported_suffixes,
+            ),
             kind=DataKind.SEGMENTATION_VOLUME,
         )
         data_set = DataSet(context.working_store, data_set_info)

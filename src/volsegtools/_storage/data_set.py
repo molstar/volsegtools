@@ -3,16 +3,68 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING, Self
 
-from volsegtools._core import AxisValues
+from volsegtools._core import AxisValues, MultiValueStrEnum
 from volsegtools._model import DataSetMetadata, ResolutionMetadata
 from volsegtools._storage.resolution import Resolution
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Collection, Iterator
 
     from volsegtools._core.working_store import WorkingStore
     from volsegtools._storage.channel import Channel
     from volsegtools._storage.mesh import Mesh
+
+
+class Compression(MultiValueStrEnum):
+    """Representation of some kind of compression algorithm."""
+
+    GZIP = "gz", "gzip"
+    BZIP2 = "bz2", "bzip2"
+    XZ = "xz"
+    ZSTD = "zstd", "zst"
+    LZ4 = "lz4"
+
+    @classmethod
+    def suffixes(cls) -> frozenset[str]:
+        """Return collection of suffixes recognized for compression methods."""
+        return frozenset(value for member in cls for value in member.values)
+
+
+def id_from_filepath(path: Path | str, extensions: Collection[str]) -> str:
+    """Extract the filename from path, while stripping all extension suffixes.
+
+    It is removing the extensions specified in the converter. If the converter
+    is supporting the compression, then the compression method suffixes are
+    also going to be removed.
+
+    All prefixing parent directories will be removed from the name.
+
+    Parameters
+    ----------
+    path
+        Path to the file from which we want to extract the name.
+    extensions
+        List of extensions that we want to remove from this filename.
+
+    Returns
+    -------
+    str
+        Name of the file without suffixes or prefixes.
+    """
+    if isinstance(path, str):
+        path = Path(path)
+
+    name = path.name
+
+    for suffixes in [Compression.suffixes(), extensions]:
+        # If the suffixes contain compounded suffixes like ome.tiff, we want
+        # to get rid of that before we remove the tiff suffix.
+        for suffix in sorted(suffixes, key=len, reverse=True):
+            suffix = f".{suffix.lower()}"
+            if len(name) > len(suffix) and name.lower().endswith(suffix):
+                name = name[: -len(suffix)]
+                break
+    return name
 
 
 class DataSet:

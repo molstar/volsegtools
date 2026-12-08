@@ -9,7 +9,7 @@ from volsegtools._core import AxisValues, DataKind
 from volsegtools._core.axis_values import create_reorder_permutation
 from volsegtools._model import DataSetMetadata, PipelineContext, ResolutionMetadata
 from volsegtools._processing.dask_backend import DaskBackend
-from volsegtools._storage import DataSet
+from volsegtools._storage import DataSet, id_from_filepath
 from volsegtools.abc import Converter
 
 vst_logger = logging.getLogger("volsegtools")
@@ -52,7 +52,7 @@ class MRCConverter(Converter):
         array = da.from_array(mrc.data, chunks=(256, 256, 256))
         array = array.transpose(create_reorder_permutation(order))
 
-        data_set_info, resolution_info = MRCConverter._collect_data_set_metadata(
+        data_set_info, resolution_info = self._collect_data_set_metadata(
             input_path,
             mrc.header,
             array,
@@ -83,9 +83,8 @@ class MRCConverter(Converter):
     async def collect_metadata(self, input_path, context) -> None:
         raise NotImplementedError
 
-    @staticmethod
     def _collect_data_set_metadata(
-        file, mrc_header, array, kind
+        self, file, mrc_header, array, kind
     ) -> tuple[DataSetMetadata, ResolutionMetadata]:
 
         voxel_size = AxisValues(
@@ -127,14 +126,14 @@ class MRCConverter(Converter):
                 start_of_axis[2] * voxel_size.z,
             )
 
-        # We have to completely remove the suffixes to get the id.
-        filename = Path(str(file).strip("".join(file.suffixes))).stem
-
         dataset_info = DataSetMetadata(
             filename=str(file),
             axis_order=original_order,
             origin=origin,
-            id=filename,
+            id=id_from_filepath(
+                file,
+                self.supported_suffixes,
+            ),
             kind=kind,
         )
 

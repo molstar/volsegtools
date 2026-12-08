@@ -9,7 +9,7 @@ import dask.array as da
 from volsegtools._core import AxisValues, DataKind, create_reorder_permutation
 from volsegtools._model import DataSetMetadata, PipelineContext, ResolutionMetadata
 from volsegtools._processing.dask_backend import DaskBackend
-from volsegtools._storage import DataSet
+from volsegtools._storage import DataSet, id_from_filepath
 from volsegtools.abc import Converter
 
 vst_logger = logging.getLogger("volsegtools")
@@ -32,7 +32,6 @@ class CZIConverter(Converter):
         vst_logger.info(f"... converting '{input_path}'")
 
         datasets = []
-        input_name = Path(str(input_path).strip("".join(input_path.suffixes))).stem
 
         with czi.open_czi(str(input_path)) as czidoc:
             metadata = czidoc.metadata["ImageDocument"]["Metadata"]
@@ -55,7 +54,10 @@ class CZIConverter(Converter):
                 filename=str(input_path),
                 axis_order=AxisValues(0, 1, 2),
                 origin=AxisValues(0, 0, 0),
-                id=input_name,
+                id=id_from_filepath(
+                    input_path,
+                    self.supported_suffixes,
+                ),
                 kind=DataKind.VOLUME,
             )
             dataset = DataSet(context.working_store, dataset_info)
