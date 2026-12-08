@@ -112,7 +112,9 @@ class BCIFSerializer(Serializer):
 
             file_name = create_file_name(channel, ".bcif")
 
-            output_file_path = output_path / file_name
+            output_file_path = (output_path / file_name).resolve()
+            vst_logger.info(f"... serialized into {output_file_path}")
+
             output_file_path.write_bytes(writer.encode())
             output_files.append(
                 SerializedFileInfo(
