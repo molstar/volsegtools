@@ -328,6 +328,10 @@ class ProcessingPipeline(volsegtools.abc.ProcessingPipeline):
             vst_logger.error(msg)
             raise RuntimeError(msg)
 
+        vst_logger.info(
+            f"... using the '{type(downsampler).__name__}' downsampling method"
+        )
+
         self.state.update(msg=f"Downsampling '{dataset.metadata.id}'")
 
         msg = "Finished downsampling '{}' of ch{} with r{}"

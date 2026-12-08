@@ -54,14 +54,6 @@ class InterpolationBased(DownsamplingStrategy[Channel]):
         self.zoom = 1 / zoom
 
     def execute(self, data: Channel, context: PipelineContext) -> Iterator[Channel]:
-        match self.order:
-            case 1:
-                vst_logger.info("Using the 'Trilinear' downsampling strategy")
-            case 3:
-                vst_logger.info("Using the 'Tricubic' downsampling strategy")
-            case 5:
-                vst_logger.info("Using the 'Triquintic' downsampling strategy")
-
         current_data = data.handle.get_lattice(DaskBackend)
         original_dtype = current_data.dtype
         steps = calculate_steps(data, context.size_threshold)

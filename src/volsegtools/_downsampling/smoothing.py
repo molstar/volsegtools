@@ -24,8 +24,6 @@ class Smoothing(DownsamplingStrategy[Channel]):
     CHUNKS = (256, 256, 256)
 
     def execute(self, data: Channel, context: PipelineContext) -> Iterator[Channel]:
-        vst_logger.info("Using the 'Smoothing' downsampling strategy")
-
         if 1 in data.handle.shape:
             yield from []
 

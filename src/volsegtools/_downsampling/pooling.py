@@ -33,14 +33,6 @@ class PoolingDownsamplingStrategy(DownsamplingStrategy[Channel]):
         self.padding_mode = padding_mode
 
     def execute(self, data: Channel, context: PipelineContext) -> Iterator[Channel]:
-        match self.operation:
-            case np.mean:
-                vst_logger.info("Using the 'Mean' downsampling strategy")
-            case np.min:
-                vst_logger.info("Using the 'Min' downsampling strategy")
-            case np.max:
-                vst_logger.info("Using the 'Max' downsampling strategy")
-
         lattice = data.handle.get_lattice(DaskBackend)
 
         original_dtype = lattice.dtype

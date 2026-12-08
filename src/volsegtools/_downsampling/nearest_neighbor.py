@@ -18,7 +18,6 @@ class NearestNeighbor(DownsamplingStrategy[Channel]):
         self.factor = factor
 
     def execute(self, data: Channel, context: PipelineContext) -> Iterator[Channel]:
-        vst_logger.info("Using the 'Neareast Neighbor' downsampling strategy")
         lattice = data.handle.get_lattice(DaskBackend)
 
         for _ in range(calculate_steps(data, context.size_threshold, self.factor)):
