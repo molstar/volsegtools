@@ -26,6 +26,7 @@ from .error_evaluation_step import (
     UpsamplingQualityLevel,
     as_error_function,
 )
+from .marching_cubes import MarchingCubesStep
 from .mesh_backend import MeshBackend
 from .numpy_backend import NumPyBackend
 from .processing_pipeline import ProcessingPipeline
@@ -56,6 +57,7 @@ __all__ = [
     "ErrorReporter",
     "JSONErrorReporter",
     "JSONSizeReporter",
+    "MarchingCubesStep",
     "MeshBackend",
     "NumPyBackend",
     "ProcessingPipeline",

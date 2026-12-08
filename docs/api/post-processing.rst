@@ -10,6 +10,7 @@ Steps run after conversion or after downsampling. Add them with :meth:`Processin
    :nosignatures:
 
    SmoothingStep
+   MarchingCubesStep
 
 
 Steps with individual pages

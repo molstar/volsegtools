@@ -101,6 +101,7 @@ from ._processing import (
     ErrorReporter,
     JSONErrorReporter,
     JSONSizeReporter,
+    MarchingCubesStep,
     MeshBackend,
     NumPyBackend,
     ProcessingPipeline,
@@ -184,6 +185,7 @@ __all__ = [
     "MRCSerializer",
     # From subpackages
     "MVSXBundler",
+    "MarchingCubesStep",
     "MaxPooling",
     "Mesh",
     "MeshBackend",
