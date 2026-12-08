@@ -23,7 +23,7 @@ class MRCSerializer(Serializer):
         data_set: DataSet,
         output_path: Path,
         context: PipelineContext,
-    ) -> list[Path]:
+    ) -> list[SerializedFileInfo]:
         output_files = []
 
         for channel in data_set.flat_channel_iter():

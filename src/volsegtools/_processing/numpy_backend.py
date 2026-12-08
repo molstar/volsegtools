@@ -9,7 +9,7 @@ from volsegtools.abc import ComputationBackend
 from volsegtools.typing import ZarrObject
 
 
-class NumPyBackend(ComputationBackend):
+class NumPyBackend(ComputationBackend[npt.NDArray]):
     DEFAULT_CHUNKS = (256, 256, 256)
 
     @staticmethod
@@ -26,7 +26,7 @@ class NumPyBackend(ComputationBackend):
 
     @staticmethod
     @override
-    def calculate_statistics(array) -> DescriptiveStatistics:
+    def calculate_statistics(array: npt.NDArray) -> DescriptiveStatistics:
         return DescriptiveStatistics(
             mean=np.mean(array),
             std=np.std(array),

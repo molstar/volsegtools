@@ -89,7 +89,7 @@ class BCIFSerializer(Serializer):
         data_set: DataSet,
         output_path: Path,
         context: PipelineContext,
-    ) -> list[Path]:
+    ) -> list[SerializedFileInfo]:
         # This is currently working only for volumes!
         output_files = []
         for channel in data_set.flat_channel_iter():

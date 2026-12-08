@@ -48,7 +48,7 @@ class MeshSerializer(Serializer):
         data_set: DataSet,
         output_path: Path,
         context: PipelineContext,
-    ) -> list[Path]:
+    ) -> list[SerializedFileInfo]:
         output_files = []
 
         for mesh in data_set.flat_mesh_iter():

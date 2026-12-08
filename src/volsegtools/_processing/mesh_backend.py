@@ -8,7 +8,7 @@ from volsegtools.abc import ComputationBackend
 from volsegtools.typing import ZarrObject
 
 
-class MeshBackend(ComputationBackend):
+class MeshBackend(ComputationBackend[trimesh.Trimesh]):
     """Computation backend based on TriMesh library.
 
     The data is stored in zarr in three separate arrays:
@@ -36,7 +36,7 @@ class MeshBackend(ComputationBackend):
 
     @staticmethod
     @override
-    def calculate_statistics(_: Any) -> DescriptiveStatistics:
+    def calculate_statistics(array: Any) -> DescriptiveStatistics:
         return NotImplemented()
 
     @staticmethod

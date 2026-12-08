@@ -93,12 +93,12 @@ class SizeEvaluationStep(PostProcessingStep):
     @override
     async def execute(
         self,
-        data_sets: list[DataSet],
+        datasets: list[DataSet],
         context: PipelineContext,
     ) -> list[DataSet]:
         vst_logger.info("Started 'Size Evaluation' post-processing step")
 
-        for ds in data_sets:
+        for ds in datasets:
             for channel in ds.flat_channel_iter():
                 lattice = channel.handle.get_lattice(DaskBackend)
                 size_in_bytes = lattice.nbytes
