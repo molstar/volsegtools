@@ -1,4 +1,5 @@
 from collections.abc import Iterator
+from typing import override
 
 import enum
 import logging
@@ -60,6 +61,12 @@ class InterpolationBased(DownsamplingStrategy[Channel]):
         self.order = order
         self.zoom = 1 / zoom
 
+    @property
+    @override
+    def factor(self) -> float:
+        return self.zoom
+
+    @override
     def execute(self, data: Channel, context: PipelineContext) -> Iterator[Channel]:
         current_data = data.handle.get_lattice(DaskBackend)
         original_dtype = current_data.dtype

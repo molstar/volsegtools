@@ -1,4 +1,5 @@
 from collections.abc import Iterator
+from typing import override
 
 import logging
 
@@ -9,5 +10,10 @@ vst_logger = logging.getLogger("volsegtools")
 
 
 class Null(DownsamplingStrategy[TData]):
+    @property
+    @override
+    def factor(self) -> float:
+        return 0
+
     def execute(self, data: TData, context: PipelineContext) -> Iterator[TData]:
         yield from []

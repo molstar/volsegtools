@@ -1,4 +1,5 @@
 from collections.abc import Iterator
+from typing import override
 
 import logging
 
@@ -15,11 +16,16 @@ class NearestNeighbor(DownsamplingStrategy[Channel]):
     def __init__(self, factor=2):
         if factor < 1:
             raise RuntimeError("factor has to be atleast 2")
-        self.factor = factor
+        self._factor = factor
+
+    @property
+    @override
+    def factor(self) -> float:
+        return float(self._factor)
 
     def execute(self, data: Channel, context: PipelineContext) -> Iterator[Channel]:
         lattice = data.handle.get_lattice(DaskBackend)
 
-        for _ in range(calculate_steps(data, context.size_threshold, self.factor)):
+        for _ in range(calculate_steps(data, context.size_threshold, self._factor)):
             lattice = lattice[:: self.factor, :: self.factor, :: self.factor]
             yield lattice

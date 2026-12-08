@@ -1,4 +1,5 @@
 from collections.abc import Iterator
+from typing import override
 
 import logging
 
@@ -22,6 +23,11 @@ class Smoothing(DownsamplingStrategy[Channel]):
     # it has around 70MB, the chunk size should be somewhere between
     # 50-150MB on modern processors.
     CHUNKS = (256, 256, 256)
+
+    @property
+    @override
+    def factor(self) -> float:
+        return 2.0
 
     def execute(self, data: Channel, context: PipelineContext) -> Iterator[Channel]:
         if 1 in data.handle.shape:
@@ -50,6 +56,11 @@ class SeparatedSmoothing(DownsamplingStrategy[Channel]):
     def __init__(self, size: int, sigma: float):
         self.radius = int(size * sigma + 0.5)
         self.sigma = sigma
+
+    @property
+    @override
+    def factor(self) -> float:
+        return 2.0
 
     CHUNKS = (256, 256, 256)
 
@@ -94,6 +105,11 @@ class StridedSmoothing(DownsamplingStrategy[Channel]):
         self.stride = stride
 
     CHUNKS = (256, 256, 256)
+
+    @property
+    @override
+    def factor(self) -> float:
+        return 2.0
 
     def execute(
         self,

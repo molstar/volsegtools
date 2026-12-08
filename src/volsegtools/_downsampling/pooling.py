@@ -1,4 +1,5 @@
 from collections.abc import Iterator
+from typing import override
 
 import logging
 
@@ -33,10 +34,16 @@ class PoolingDownsamplingStrategy(DownsamplingStrategy[Channel]):
         self.block_size = block_size
         self.padding_mode = padding_mode
 
+    @override
     def downsampled_origin(
         self, origin: AxisValues, voxel_size: AxisValues, level: int
     ) -> AxisValues:
-        return shifted_origin_from_block(origin, voxel_size, self.block_size, level)
+        return shifted_origin_from_block(origin, voxel_size, self.factor, level)
+
+    @property
+    @override
+    def factor(self) -> float:
+        return float(self.block_size)
 
     def execute(self, data: Channel, context: PipelineContext) -> Iterator[Channel]:
         lattice = data.handle.get_lattice(DaskBackend)

@@ -41,6 +41,12 @@ class DownsamplingStrategy[TData](abc.ABC):
         """
         return origin
 
+    @property
+    @abc.abstractmethod
+    def factor(self) -> float:
+        """Denotes how much is the lattice reduced in each direction."""
+        ...
+
     @abc.abstractmethod
     def execute(
         self,
