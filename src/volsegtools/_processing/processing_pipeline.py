@@ -482,6 +482,8 @@ class ProcessingPipeline():
             return dataset
 
         lowest_resolution = dataset.resolutions[-1]
+        ref_cell_size = lowest_resolution.metadata.cell_size
+        ref_shape = lowest_resolution.metadata.lattice_shape
 
         # TODO: add handling of mesh data
         for channel in lowest_resolution.flat_channel_iter():
@@ -499,7 +501,12 @@ class ProcessingPipeline():
 
                 resolution, is_new = dataset.get_resolution(idx)
                 if is_new:
-                    resolution.metadata.cell_size = lowest_resolution.metadata.cell_size
+                    step = downsampler.factor ** (idx - lowest_resolution.metadata.id)
+                    resolution.metadata.cell_size = AxisValues(
+                        ref_cell_size.x * (lattice_shape.x * step / ref_shape.x),
+                        ref_cell_size.y * (lattice_shape.y * step / ref_shape.y),
+                        ref_cell_size.z * (lattice_shape.z * step / ref_shape.z),
+                    )
                     resolution.metadata.lattice_shape = lattice_shape
                     resolution.metadata.origin = downsampler.downsampled_origin(
                         lowest_resolution.origin,
