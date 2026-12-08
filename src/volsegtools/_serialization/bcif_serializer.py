@@ -20,7 +20,7 @@ import numpy as np
 from volsegtools._core import AxisValues, CompressionLevel
 from volsegtools._model import PipelineContext
 from volsegtools._processing import DaskBackend
-from volsegtools._storage import Channel, DataSet, create_file_name
+from volsegtools._storage import Channel, DataSet, SerializedFileInfo, create_file_name
 from volsegtools.abc import Serializer
 
 vst_logger = logging.getLogger("volsegtools")
@@ -112,7 +112,12 @@ class BCIFSerializer(Serializer):
 
             output_file_path = output_path / file_name
             output_file_path.write_bytes(writer.encode())
-            output_files.append(output_file_path)
+            output_files.append(
+                SerializedFileInfo(
+                    path=output_file_path,
+                    kind=data_set.metadata.kind,
+                )
+            )
         return output_files
 
 

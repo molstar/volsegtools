@@ -3,9 +3,10 @@ from pathlib import Path
 
 import logging
 
+from volsegtools._core.data_kind import DataKind
 from volsegtools._model.pipeline_state import PipelineContext
 from volsegtools._processing import MeshBackend
-from volsegtools._storage import DataSet, create_file_name
+from volsegtools._storage import DataSet, SerializedFileInfo, create_file_name
 from volsegtools.abc import Serializer
 from volsegtools.typing import MeshType
 
@@ -61,7 +62,12 @@ class MeshSerializer(Serializer):
                 mesh_data,
             )
             vst_logger.info(f"... serialized into {output}")
-            output_files.append(output)
+            output_files.append(
+                SerializedFileInfo(
+                    path=Path(output),
+                    kind=DataKind.SEGMENTATION_MESH,
+                )
+            )
 
         return output_files
 

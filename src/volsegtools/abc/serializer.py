@@ -2,7 +2,7 @@ from pathlib import Path
 from typing import Protocol
 
 from volsegtools._model import PipelineContext
-from volsegtools._storage import DataSet
+from volsegtools._storage import DataSet, SerializedFileInfo
 
 
 class Serializer(Protocol):
@@ -13,7 +13,7 @@ class Serializer(Protocol):
         data_set: DataSet,
         output_path: Path,
         context: PipelineContext,
-    ) -> list[Path]:
+    ) -> list[SerializedFileInfo]:
         """Serialize given dataset.
 
         Some output formats do not support holding several resolutions in

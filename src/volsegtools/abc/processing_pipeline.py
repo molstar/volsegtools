@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import Any, Protocol
 
-from volsegtools._storage import DataSet
+from volsegtools._storage import DataSet, SerializedFileInfo
 
 
 class ProcessingPipeline(Protocol):
@@ -144,7 +144,7 @@ class ProcessingPipeline(Protocol):
 
     # TODO: Path is not enough, we need some additional information further in
     # the pipeline. Attach some metadata to the path.
-    async def serialize(self, dataset: DataSet) -> list[Path]:
+    async def serialize(self, dataset: DataSet) -> list[SerializedFileInfo]:
         """Serializes given data into files.
 
         There should be a serializer for each data kind that should be used for
@@ -162,7 +162,7 @@ class ProcessingPipeline(Protocol):
         """
         ...
 
-    async def bundle(self, files: list[Path]) -> list[Path]:
+    async def bundle(self, files: list[SerializedFileInfo]) -> list[Path]:
         """Bundles serialized files into some kind of archive.
 
         Parameters

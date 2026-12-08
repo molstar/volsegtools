@@ -9,7 +9,7 @@ import mrcfile
 
 from volsegtools._model.pipeline_state import PipelineContext
 from volsegtools._processing import DaskBackend
-from volsegtools._storage import DataSet, create_file_name
+from volsegtools._storage import DataSet, SerializedFileInfo, create_file_name
 from volsegtools.abc import Serializer
 
 vst_logger = logging.getLogger("volsegtools")
@@ -60,6 +60,11 @@ class MRCSerializer(Serializer):
 
                 mrc.update_header_stats()
 
-            output_files.append(output_file_path)
+            output_files.append(
+                SerializedFileInfo(
+                    path=output_file_path,
+                    kind=data_set.metadata.kind,
+                )
+            )
 
         return output_files

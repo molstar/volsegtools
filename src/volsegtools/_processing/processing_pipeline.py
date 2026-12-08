@@ -16,7 +16,7 @@ from volsegtools._model import (
 )
 from volsegtools._model.pipeline_state import PipelineContext
 from volsegtools._processing.dask_backend import DaskBackend
-from volsegtools._storage import DataSet
+from volsegtools._storage import DataSet, SerializedFileInfo
 from volsegtools.abc import (
     Bundler,
     DownsamplingStrategy,
@@ -401,12 +401,14 @@ class ProcessingPipeline(volsegtools.abc.ProcessingPipeline):
         return processed_data
 
     @pipeline_stage("Serialization")
-    async def serialize(self, dataset: DataSet) -> list[Path]:
+    async def serialize(self, dataset: DataSet) -> list[SerializedFileInfo]:
         kind = dataset.metadata.kind
 
         serializer = self._serializer_map[kind]
         if serializer is None:
             raise RuntimeError(f"Could not find serializer for '{kind}'")
+
+        vst_logger.info(f"... dataset: '{dataset.metadata.id}'")
 
         return await serializer.serialize(
             dataset,
@@ -415,7 +417,7 @@ class ProcessingPipeline(volsegtools.abc.ProcessingPipeline):
         )
 
     @pipeline_stage("Bundling")
-    async def bundle(self, files: list[Path]) -> list[Path]:
+    async def bundle(self, files: list[SerializedFileInfo]) -> list[Path]:
         if self._bundler is None:
-            return files
+            return [f.path for f in files]
         return self._bundler.bundle(files, self._output_dir, self.context)

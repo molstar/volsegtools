@@ -4,6 +4,7 @@ import re
 
 import pydantic
 
+from volsegtools._core.data_kind import DataKind
 from volsegtools._storage.channel import Channel
 from volsegtools._storage.mesh import Mesh
 
@@ -54,6 +55,11 @@ class FileNameInfo(pydantic.BaseModel):
     """Suffix of the file."""
     file_path: Path
     """Path to the file."""
+
+
+class SerializedFileInfo(pydantic.BaseModel):
+    path: Path
+    kind: DataKind
 
 
 def info_from_file_path(file_path: Path) -> FileNameInfo:

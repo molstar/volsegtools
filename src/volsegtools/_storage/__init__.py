@@ -6,7 +6,12 @@ import from the `volsegtools` namespace.
 """
 
 from .channel import Channel
-from .common import FileNameInfo, create_file_name, info_from_file_path
+from .common import (
+    FileNameInfo,
+    SerializedFileInfo,
+    create_file_name,
+    info_from_file_path,
+)
 from .data_handle import DataHandle
 from .data_set import DataSet, id_from_filepath
 from .mesh import Mesh
@@ -20,6 +25,7 @@ __all__ = [
     "FileNameInfo",
     "Mesh",
     "Resolution",
+    "SerializedFileInfo",
     "TimeFrame",
     "create_file_name",
     "id_from_filepath",
