@@ -4,6 +4,7 @@ import pytest
 
 import volsegtools as vst
 
+
 @pytest.mark.parametrize(
     "converter",
     [
@@ -18,7 +19,7 @@ import volsegtools as vst
         vst.SFFConverter,
         vst.TIFFConverter,
         vst.VRMLConverter,
-    ]
+    ],
 )
 def test_builtin_converters_satisfy_required_interface(converter):
     assert issubclass(converter, vst.abc.Converter)

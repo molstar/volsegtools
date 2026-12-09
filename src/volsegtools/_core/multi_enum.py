@@ -3,6 +3,7 @@ We have to support Python 3.12 due to the VRML. In that version there is no
 official class for multi-value enums. So we have to roll our own, simple
 version.
 """
+
 from typing import override
 
 import enum

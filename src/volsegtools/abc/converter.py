@@ -1,4 +1,5 @@
 from pathlib import Path
+
 import abc
 
 from volsegtools._model import PipelineContext

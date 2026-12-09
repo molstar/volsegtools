@@ -41,7 +41,7 @@ def _flatten[T](list_of_lists: list[list[T]]) -> list[T]:
 # TODO: finish documentation
 
 
-class ProcessingPipeline():
+class ProcessingPipeline:
     """Processing pipeline for downsampling or conversion."""
 
     DEFAULT_SIZE_THRESHOLD = Bytes("5MiB")
