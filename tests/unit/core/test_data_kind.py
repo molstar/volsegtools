@@ -44,6 +44,19 @@ def test_it_is_possible_to_check_that_kind_is_mesh(kind, expected):
 
 
 @pytest.mark.parametrize(
+    "kind, expected",
+    [
+        (vst.DataKind.VOLUME, False),
+        (vst.DataKind.SEGMENTATION_MASK, True),
+        (vst.DataKind.SEGMENTATION_MESH, False),
+        (vst.DataKind.SEGMENTATION_VOLUME, True),
+    ],
+)
+def test_it_is_possible_to_check_that_kind_is_labels(kind, expected):
+    assert kind.is_labels() == expected
+
+
+@pytest.mark.parametrize(
     "kind, serialized",
     [
         (vst.DataKind.VOLUME, "volume"),

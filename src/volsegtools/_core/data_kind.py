@@ -60,6 +60,19 @@ class DataKind(enum.IntEnum):
         """
         return self.value == DataKind.SEGMENTATION_MESH
 
+    def is_labels(self) -> bool:
+        """Check whether the current kind is label-based.
+
+        Returns
+        -------
+        bool
+            Whether current instance is label-based.
+        """
+        return (
+            self.value == DataKind.SEGMENTATION_MASK
+            or self.value == DataKind.SEGMENTATION_VOLUME
+        )
+
 
 SerializableDataKind = Annotated[
     DataKind,
