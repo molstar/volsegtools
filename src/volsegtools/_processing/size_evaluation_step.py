@@ -108,4 +108,4 @@ class SizeEvaluationStep(PostProcessingStep):
                 size_in_bytes = lattice.nbytes
                 self.reporter.report(channel, size_in_bytes, self.label)
 
-        return data_sets
+        return datasets
