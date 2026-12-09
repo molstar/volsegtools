@@ -2,6 +2,7 @@ from collections.abc import Iterator
 from typing import override
 
 import logging
+import math
 
 import dask.array as da
 import numpy as np
@@ -25,6 +26,7 @@ class PoolingDownsamplingStrategy(DownsamplingStrategy[Channel]):
         operation,
         block_size: int = DEFAULT_BLOCK_SIZE,
         padding_mode: str = DEFAULT_PADDING_MODE,
+        discreet: bool = False,
     ):
         """
         'edge' padding mode is good for masks
@@ -33,6 +35,7 @@ class PoolingDownsamplingStrategy(DownsamplingStrategy[Channel]):
         self.operation = operation
         self.block_size = block_size
         self.padding_mode = padding_mode
+        self.is_discreete = discreet
 
     @override
     def downsampled_origin(
@@ -44,6 +47,10 @@ class PoolingDownsamplingStrategy(DownsamplingStrategy[Channel]):
     @override
     def factor(self) -> float:
         return float(self.block_size)
+
+    @staticmethod
+    def is_discreete_dtype(dtype: np.dtype) -> bool:
+        return np.isdtype(dtype, ("bool", "integral"))
 
     @override
     def execute(self, data: Channel, context: PipelineContext) -> Iterator[Channel]:
@@ -70,7 +77,11 @@ class PoolingDownsamplingStrategy(DownsamplingStrategy[Channel]):
 
             lattice = da.pad(lattice, pad_width=paddings, mode=self.padding_mode)
             lattice = da.coarsen(self.operation, lattice, axes_block_sizes)
+
+            if not self.is_discreete and self.is_discreete_dtype(original_dtype):
+                lattice = da.rint(lattice)
             lattice = lattice.astype(original_dtype)
+
             lattice = lattice.rechunk("auto")
             resolution += 1
             yield lattice
@@ -91,7 +102,7 @@ class MinPooling(PoolingDownsamplingStrategy):
         block_size: int = PoolingDownsamplingStrategy.DEFAULT_BLOCK_SIZE,
         padding_mode: str = PoolingDownsamplingStrategy.DEFAULT_PADDING_MODE,
     ):
-        super().__init__(np.min, block_size, padding_mode)
+        super().__init__(np.min, block_size, padding_mode, discreet=True)
 
 
 class MaxPooling(PoolingDownsamplingStrategy):
@@ -100,4 +111,4 @@ class MaxPooling(PoolingDownsamplingStrategy):
         block_size: int = PoolingDownsamplingStrategy.DEFAULT_BLOCK_SIZE,
         padding_mode: str = PoolingDownsamplingStrategy.DEFAULT_PADDING_MODE,
     ):
-        super().__init__(np.max, block_size, padding_mode)
+        super().__init__(np.max, block_size, padding_mode, discreet=True)
