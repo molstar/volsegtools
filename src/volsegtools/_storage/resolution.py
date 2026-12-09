@@ -9,6 +9,7 @@ from volsegtools._storage.time_frame import TimeFrame
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
+    from volsegtools._core import AxisValues
     from volsegtools._storage.channel import Channel
     from volsegtools._storage.data_set import DataSet
     from volsegtools._storage.mesh import Mesh
