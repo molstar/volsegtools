@@ -28,6 +28,7 @@ class DownsamplignAlgorithmKind(enum.StrEnum):
     MAX = "max"
     MIN = "min"
     AVG = "avg"
+    MEAN = "mean"
     TRILINEAR = "trilinear"
     TRICUBIC = "tricubic"
     TRIQUINTIC = "triquintic"
@@ -107,8 +108,8 @@ def get_downsampling_strategy(kind: DownsamplignAlgorithmKind):
             return vst.MaxPooling()
         case DownsamplignAlgorithmKind.MIN:
             return vst.MinPooling()
-        case DownsamplignAlgorithmKind.AVG:
-            return vst.AveragePooling()
+        case DownsamplignAlgorithmKind.AVG | DownsamplignAlgorithmKind.MEAN:
+            return vst.MeanPooling()
         case DownsamplignAlgorithmKind.TRILINEAR:
             return vst.TrilinearInterpolation()
         case DownsamplignAlgorithmKind.TRICUBIC:

@@ -24,8 +24,8 @@ from .nearest_neighbor import (
 )
 from .null import Null
 from .pooling import (
-    AveragePooling,
     MaxPooling,
+    MeanPooling,
     MinPooling,
     PoolingDownsamplingStrategy,
 )
@@ -36,9 +36,9 @@ from .smoothing import (
 )
 
 __all__ = [
-    "AveragePooling",
     "InterpolationBased",
     "MaxPooling",
+    "MeanPooling",
     "MinPooling",
     "NearestNeighbor",
     "Null",

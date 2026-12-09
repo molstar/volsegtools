@@ -12,7 +12,7 @@ Downsampling strategies create lower-resolution levels. Set one with :meth:`Proc
    TricubicInterpolation
    TrilinearInterpolation
    TriquinticInterpolation
-   AveragePooling
+   MeanPooling
    MaxPooling
    MinPooling
    NearestNeighbor

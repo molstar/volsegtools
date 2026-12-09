@@ -50,9 +50,9 @@ from ._core import (
 )
 from ._core.public_api import set_public_module as _set_public_module
 from ._downsampling import (
-    AveragePooling,
     InterpolationBased,
     MaxPooling,
+    MeanPooling,
     MinPooling,
     NearestNeighbor,
     Null,
@@ -149,7 +149,6 @@ __all__ = [
     "RMSE",
     "SSIM",
     "VFM",
-    "AveragePooling",
     "AxisValues",
     "BCIFSerializer",
     "Bytes",
@@ -187,6 +186,7 @@ __all__ = [
     "MVSXBundler",
     "MarchingCubesStep",
     "MaxPooling",
+    "MeanPooling",
     "Mesh",
     "MeshBackend",
     "MeshConverter",

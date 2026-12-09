@@ -87,7 +87,7 @@ class PoolingDownsamplingStrategy(DownsamplingStrategy[Channel]):
             yield lattice
 
 
-class AveragePooling(PoolingDownsamplingStrategy):
+class MeanPooling(PoolingDownsamplingStrategy):
     def __init__(
         self,
         block_size: int = PoolingDownsamplingStrategy.DEFAULT_BLOCK_SIZE,
