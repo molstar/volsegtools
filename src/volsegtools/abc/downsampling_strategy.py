@@ -47,6 +47,15 @@ class DownsamplingStrategy[TData](abc.ABC):
         """Denotes how much is the lattice reduced in each direction."""
         ...
 
+    @property
+    def supports_labels(self) -> bool:
+        """Denotes whether this strategy supports labels processing.
+
+        Basically, it does not introduce any news values except the ones
+        already present in the data.
+        """
+        return False
+
     @abc.abstractmethod
     def execute(
         self,

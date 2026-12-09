@@ -104,6 +104,11 @@ class MinPooling(PoolingDownsamplingStrategy):
     ):
         super().__init__(np.min, block_size, padding_mode, discreet=True)
 
+    @property
+    @override
+    def supports_labels(self) -> bool:
+        return True
+
 
 class MaxPooling(PoolingDownsamplingStrategy):
     def __init__(
@@ -112,3 +117,8 @@ class MaxPooling(PoolingDownsamplingStrategy):
         padding_mode: str = PoolingDownsamplingStrategy.DEFAULT_PADDING_MODE,
     ):
         super().__init__(np.max, block_size, padding_mode, discreet=True)
+
+    @property
+    @override
+    def supports_labels(self) -> bool:
+        return True

@@ -431,6 +431,9 @@ class ProcessingPipeline():
         This function creates a hierarchical resolution pyramid by adding lower
         resolutions to the given dataset.
 
+        If the input dataset contains labels and chosen downsampler does not
+        support labels processing a warning will be issued.
+
         Parameters
         ----------
         data_set
@@ -449,6 +452,12 @@ class ProcessingPipeline():
             msg = f"There is no downsampler for '{dataset.metadata.kind}'."
             vst_logger.error(msg)
             raise RuntimeError(msg)
+
+        if dataset.metadata.kind.is_labels() and not downsampler.supports_labels:
+            vst_logger.warning(
+                "Chosen downsampling method does not support labels! "
+                "The data might not be valid after the downsampling."
+            )
 
         vst_logger.info(
             f"... using the '{type(downsampler).__name__}' downsampling method"
